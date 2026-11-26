@@ -1,5 +1,23 @@
 [
   {
+    "name": "aBit",
+    "description": "aitji's dye&trick bundle",
+    "url": "https://github.com/aitji/aBit",
+    "homepage": "",
+    "language": "CSS",
+    "stars": 0,
+    "updated": "2026-11-26T11:02:17Z"
+  },
+  {
+    "name": "aCSS",
+    "description": "aitji.xyz color coded css bundle",
+    "url": "https://github.com/aitji/aCSS",
+    "homepage": "",
+    "language": "CSS",
+    "stars": 0,
+    "updated": "2026-11-26T08:06:43Z"
+  },
+  {
     "name": "CoM",
     "description": "Break one block, and chain-mine the whole vein, tree, crop field, or leaf cluster at once",
     "url": "https://github.com/aitji/CoM",
@@ -106,15 +124,6 @@
     "language": "JavaScript",
     "stars": 1,
     "updated": "2026-10-24T01:34:19Z"
-  },
-  {
-    "name": "aCSS",
-    "description": "aitji.xyz color coded css bundle",
-    "url": "https://github.com/aitji/aCSS",
-    "homepage": "",
-    "language": "CSS",
-    "stars": 0,
-    "updated": "2026-10-15T13:37:58Z"
   },
   {
     "name": "7tv-anywhere",
