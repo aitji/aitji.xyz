@@ -1,5 +1,14 @@
 [
   {
+    "name": "grab-web",
+    "description": "tiny web ui for yt-dlp for termux",
+    "url": "https://github.com/aitji/grab-web",
+    "homepage": "http://100.93.250.33:8787",
+    "language": "Go",
+    "stars": 0,
+    "updated": "2026-12-06T14:30:05Z"
+  },
+  {
     "name": "aBit",
     "description": "aitji's dye&trick bundle",
     "url": "https://github.com/aitji/aBit",
