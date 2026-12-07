@@ -1,5 +1,14 @@
 [
   {
+    "name": "aBit",
+    "description": "aitji's dye&trick bundle",
+    "url": "https://github.com/aitji/aBit",
+    "homepage": "https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/dye/global.css",
+    "language": "CSS",
+    "stars": 0,
+    "updated": "2026-12-06T17:44:38Z"
+  },
+  {
     "name": "grab-web",
     "description": "tiny web ui for yt-dlp for termux",
     "url": "https://github.com/aitji/grab-web",
@@ -7,15 +16,6 @@
     "language": "Go",
     "stars": 0,
     "updated": "2026-12-06T14:30:05Z"
-  },
-  {
-    "name": "aBit",
-    "description": "aitji's dye&trick bundle",
-    "url": "https://github.com/aitji/aBit",
-    "homepage": "",
-    "language": "CSS",
-    "stars": 0,
-    "updated": "2026-11-26T11:02:17Z"
   },
   {
     "name": "aCSS",
