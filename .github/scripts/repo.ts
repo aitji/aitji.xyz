@@ -2,6 +2,10 @@ import { writeFileSync } from "node:fs"
 
 const token = process.env.GH_TOKEN
 const username = "aitji"
+const headers = {
+  Accept: "application/vnd.github+json",
+  ...(token ? { Authorization: `Bearer ${token}` } : {})
+}
 
 interface GithubRepo {
   name: string
@@ -21,6 +25,7 @@ interface CleanRepo {
   url: string
   homepage: string
   language: string
+  languages?: string[]
   stars: number
   updated: string
 }
@@ -29,14 +34,7 @@ async function fetchRepos(): Promise<void> {
   const repos: GithubRepo[] = []
 
   for (let page = 1; ; page++) {
-    const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&type=owner&per_page=100&page=${page}`,
-      {
-        headers: {
-          Authorization: `token ${token}`,
-          Accept: "application/vnd.github.v3+json",
-        },
-      }
-    )
+    const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&type=owner&per_page=100&page=${page}`, { headers })
 
     if (!res.ok) throw new Error(`GitHub API error: ${res.status} ${res.statusText}`)
 
@@ -57,6 +55,17 @@ async function fetchRepos(): Promise<void> {
       stars: r.stargazers_count,
       updated: r.updated_at
     }))
+
+  for (const repo of clean) {
+    try {
+      const url = `https://api.github.com/repos/${username}/${encodeURIComponent(repo.name)}/languages`
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(8000) })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      repo.languages = Object.keys(await res.json())
+    } catch (error) {
+      console.warn(`Could not load languages for ${repo.name}`, error)
+    }
+  }
 
   writeFileSync("repos.json", JSON.stringify(clean, null, 2))
   console.log(`wrote ${clean.length} repos to repos.json`)

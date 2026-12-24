@@ -1,7 +1,7 @@
 {
   "name": "aitji.xyz",
   "short_name": "aitji",
-  "description": "aitji's personal site, writing, and projects.",
+  "description": "aitji's personal site and projects.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -69,17 +69,6 @@
       "name": "about",
       "short_name": "about",
       "url": "/about",
-      "icons": [
-        {
-          "src": "/img/favicon-96x96.png",
-          "sizes": "96x96"
-        }
-      ]
-    },
-    {
-      "name": "blogs",
-      "short_name": "blogs",
-      "url": "/blogs",
       "icons": [
         {
           "src": "/img/favicon-96x96.png",

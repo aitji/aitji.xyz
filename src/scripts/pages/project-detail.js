@@ -3,13 +3,6 @@
     window.AITJI = window.AITJI || {}
 
     var onRepo = null
-    function mount() {
-        var content = document.getElementById("post-content")
-        var toc = document.getElementById("toc-mount")
-        if (!content || !toc) return
-        return { cleanup: AITJI.TOC.build(content, toc) }
-    }
-
     async function renderProject(container, params) {
         onRepo = null
         container.innerHTML = AITJI.PageTemplates.projectLoading()
@@ -29,7 +22,6 @@
             ? AITJI.PageTemplates.projectDetail(repo)
             : AITJI.PageTemplates.projectNotFound()
 
-        if (repo) return mount()
     }
 
     AITJI.Router.registerView("projects/detail", {
@@ -38,7 +30,6 @@
             if (onRepo && onRepo.description) return onRepo.description
             return "project details for " + (params.slug || "aitji") + "."
         },
-        render: renderProject,
-        mount: mount
+        render: renderProject
     })
 })()

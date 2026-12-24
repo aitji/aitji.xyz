@@ -66,7 +66,7 @@
 
         var title = meta.title || "aitji"
         var fullTitle = title === "aitji" ? "aitji" : title + " - aitji"
-        var description = meta.description || "self-taught developer. sort of full-stack web dev."
+        var description = meta.description || "i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website."
         var canonical = new URL(meta.pathname || location.pathname, location.origin).href
 
         document.title = fullTitle
@@ -99,7 +99,10 @@
         buttons.forEach(function (btn) {
             var isActive = btn.dataset.slug === seg
             btn.classList.toggle("active", isActive)
-            if (isActive) activeBtn = btn
+            if (isActive) {
+                btn.setAttribute("aria-current", "page")
+                activeBtn = btn
+            } else btn.removeAttribute("aria-current")
         })
 
         if (activeBtn && navIndicatorEl) {
@@ -139,10 +142,10 @@
         if (hash) {
             var target = document.getElementById(hash.slice(1))
             if (target) return requestAnimationFrame(function () {
-                target.scrollIntoView({ behavior: "smooth", block: "start" })
+                target.scrollIntoView({ block: "start" })
             })
         }
-        if (!isPopState) window.scrollTo(0, 0)
+        if (!isPopState) window.scrollTo({ top: 0, behavior: "instant" })
     }
 
     async function useResult(result) {
@@ -172,6 +175,7 @@
             setMeta({ title: "404", description: "that route wandered somewhere else.", pathname: pathname })
             updateActiveTab(pathname)
             lastPathname = normalize(pathname)
+            scrollForNav(hash, !!opts.isPopState)
             return
         }
 
@@ -186,24 +190,12 @@
             return
         }
 
-        if (!opts.initial) {
-            viewEl.classList.remove("view-enter")
-            viewEl.classList.add("view-exit")
-            await new Promise(function (resolve) { setTimeout(resolve, 110) })
-        }
-
         viewEl.innerHTML = ""
         await useResult(def.render(viewEl, match.params))
         applyViewMeta(def, match.params, pathname)
         updateActiveTab(pathname)
         lastPathname = normalize(pathname)
 
-        viewEl.classList.remove("view-exit")
-        viewEl.classList.add("view-enter")
-        viewEl.addEventListener("animationend", function handler() {
-            viewEl.classList.remove("view-enter")
-            viewEl.removeEventListener("animationend", handler)
-        })
         scrollForNav(hash, !!opts.isPopState)
     }
 
@@ -216,6 +208,7 @@
         var url
         try { url = new URL(a.href, location.href) }
         catch { return false }
+        if (/^\/(blogs|discord|gg|dis|dsc|get)(\/|$)/.test(url.pathname)) return false
         if (/\.[a-z0-9]+$/i.test(url.pathname)) return false
         return url.origin === location.origin
     }
@@ -248,7 +241,7 @@
         if (!viewEl) return
 
         try {
-            var res = await fetch("/routes.json")
+            var res = await fetch("/routes.json?v=2")
             var data = await res.json()
             topRoutes = data.routes || []
             matchList = flatten(topRoutes)
@@ -256,10 +249,10 @@
             topRoutes = [
                 { title: "home", slug: "/", path: "home" },
                 { title: "about", slug: "/about", path: "about" },
-                { title: "blogs", slug: "/blogs", path: "blogs" },
                 { title: "projects", slug: "/projects", path: "projects" }
             ]
             matchList = topRoutes.concat([
+                { title: "project", slug: "/projects/*", path: "projects/detail" },
                 { title: "privacy", slug: "/privacy", path: "legal/privacy" },
                 { title: "terms", slug: "/tos", path: "legal/tos" }
             ])

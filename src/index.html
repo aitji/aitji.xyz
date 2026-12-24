@@ -7,14 +7,14 @@
 
     <title>aitji</title>
 
-    <meta name="description" content="self-taught developer. sort of full-stack web dev." />
+    <meta name="description" content="i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website." />
     <meta name="author" content="aitji" />
     <meta name="robots" content="index, follow" />
 
     <link rel="canonical" href="https://aitji.xyz" />
 
     <meta property="og:title" content="aitji" />
-    <meta property="og:description" content="self-taught developer. sort of full-stack web dev." />
+    <meta property="og:description" content="i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website." />
     <meta property="og:url" content="https://aitji.xyz" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="aitji" />
@@ -42,13 +42,9 @@
 
     <meta name="msapplication-TileColor" content="#c8496a" />
     <meta name="msapplication-TileImage" content="/img/ms-icon-144x144.png" />
-    <meta name="theme-color" content="#c8496a" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/dye/global.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/dye/pages/app.css" />
+    <meta name="theme-color" content="#0c0a0b" />
+    <link rel="preload" as="font" href="/fonts/syne-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/aitji.css" />
 
     <script type="application/ld+json">
     {
@@ -72,9 +68,6 @@
                 "url": "https://aitji.xyz/",
                 "image": "https://aitji.xyz/img/favicon-96x96.png",
                 "description": "aitji is a curious self-taught full-stack and software developer who builds Minecraft Bedrock addons, including Quality of Feature and Chain of Mining, and browser extensions such as 7TV Anywhere.",
-                "affiliation": {
-                    "@id": "https://thatako.net/#school"
-                },
                 "sameAs": [
                     "https://github.com/aitji",
                     "https://www.youtube.com/@aitji-gamer",
@@ -89,24 +82,27 @@
 <body>
     <header class="site-header">
         <div class="container nav-bar">
-            <a href="/" class="brand">aitji<span class="brand-dot">.</span>xyz</a>
-            <div class="tab-bar-wrap">
+            <a href="/" class="brand" aria-label="aitji.xyz"><span class="handle" aria-hidden="true"><img src="/img/avatar.webp" width="38" height="38" alt="" /></span><span>aitji<span class="brand-dot">.xyz</span></span></a>
+            <nav class="tab-bar-wrap" aria-label="main">
                 <div class="tab-bar" id="tab-bar">
                     <a href="/" class="tab-btn" data-slug="/">home</a>
                     <a href="/about" class="tab-btn" data-slug="/about">about</a>
-                    <a href="/blogs" class="tab-btn" data-slug="/blogs">blogs</a>
                     <a href="/projects" class="tab-btn" data-slug="/projects">projects</a>
                     <span class="tab-indicator" aria-hidden="true"></span>
                 </div>
+            </nav>
+            <div class="local-time" title="my time (gmt+7)">
+                <span class="icon" style="mask-image:url(/img/icons/clock.svg)" aria-hidden="true"></span>
+                <time id="nav-clock"></time> <span>gmt+7</span>
             </div>
         </div>
     </header>
 
     <main id="view"></main>
 
-
     <footer class="site-footer">
         <div class="container site-footer-inner">
+            <span class="site-footer-copy">made by aitji &lt;3</span>
             <nav class="site-footer-links" aria-label="site information">
                 <a href="/privacy">privacy</a>
                 <a href="/tos">terms</a>
@@ -116,25 +112,13 @@
         </div>
     </footer>
 
-    <div class="status-pill" id="status-pill">
-        <span id="nav-discord-slot"><span class="discord-loading"></span></span>
-        <span class="clock" id="nav-clock" title="thailand, gmt+7"></span>
-    </div>
-
-    <div id="particles" aria-hidden="true"></div>
-    <script src="/scripts/particles.js" defer></script>
-    <script src="/data/blogs.js" defer></script>
     <script src="/scripts/utils.js" defer></script>
     <script src="/scripts/widgets.js" defer></script>
     <script src="/scripts/toc.js" defer></script>
-    <script src="/scripts/project-ui.js" defer></script>
     <script src="/scripts/page-templates.js" defer></script>
     <script src="/scripts/router.js" defer></script>
-    <script src="/scripts/status-pill.js" defer></script>
     <script src="/scripts/pages/home.js" defer></script>
     <script src="/scripts/pages/about.js" defer></script>
-    <script src="/scripts/pages/blogs.js" defer></script>
-    <script src="/scripts/pages/blog-post.js" defer></script>
     <script src="/scripts/pages/projects.js" defer></script>
     <script src="/scripts/pages/project-detail.js" defer></script>
     <script src="/scripts/pages/legal.js" defer></script>

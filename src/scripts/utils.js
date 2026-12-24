@@ -7,7 +7,8 @@
         JavaScript: "#f1e05a",
         HTML: "#e34c26",
         Astro: "#ff5a03",
-        CSS: "#563d7c",
+        CSS: "#a879d9",
+        mcfunction: "#75b55c",
         Python: "#3572a5",
         PHP: "#777bb4",
         PowerShell: "#2a6db1",
@@ -45,14 +46,6 @@
         } catch (e) { return iso }
     }
 
-    function readingTime(text) {
-        var words = String(text || "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length
-        var mins = Math.max(1, (words / 180)).toFixed(2)
-
-        if (mins === '1.00') mins = '>1'
-        return `${mins} min read • ${words}`
-    }
-
     function debounce(fn, wait) {
         var t = null
         return function () {
@@ -67,7 +60,6 @@
             timeZone: "Asia/Bangkok",
             hour: "2-digit",
             minute: "2-digit",
-            second: "2-digit",
             hour12: false
         })
     }
@@ -84,7 +76,7 @@
 
         reposPromise = (async function () {
             try {
-                var cached = sessionStorage.getItem("aitji:repos")
+                var cached = sessionStorage.getItem("aitji:repos:v2")
                 if (cached) {
                     var parsed = JSON.parse(cached)
                     if (Date.now() - parsed.t < REPO_TTL) return parsed.data
@@ -115,7 +107,7 @@
             })
 
             try {
-                sessionStorage.setItem("aitji:repos",
+                sessionStorage.setItem("aitji:repos:v2",
                     JSON.stringify({
                         t: Date.now(),
                         data: data
@@ -134,7 +126,6 @@
         escapeHtml: escapeHtml,
         slugify: slugify,
         formatDate: formatDate,
-        readingTime: readingTime,
         debounce: debounce,
         getThaiTime: getThaiTime,
         iconSpan: iconSpan,

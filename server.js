@@ -6,6 +6,7 @@ import tls from 'node:tls'
 import { spawn } from 'node:child_process'
 
 const USE_HTTPS = process.argv.includes('--https')
+const { redirects } = JSON.parse(fs.readFileSync("vercel.json", "utf8"))
 const OUT = path.resolve('public')
 const PORT = Number(process.env.PORT || (USE_HTTPS ? 443 : 3000))
 const HTTP_PORT = Number(process.env.HTTP_PORT || 80)
@@ -88,6 +89,20 @@ function serve404(response) {
     response.end('404 Not Found')
 }
 
+let presence
+async function servePresence(response) {
+    if (!presence) {
+        presence = process.env.AITJI_OFFLINE === '1' ? Promise.resolve(null) : fetch('https://aitji.xyz/api/discord', { signal: AbortSignal.timeout(5000) })
+            .then(res => res.ok ? res.json() : null)
+            .then(data => data?.status ?? null)
+            .catch(() => null)
+        setTimeout(() => { presence = null }, 60000).unref()
+    }
+    const status = await presence
+    response.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' })
+    response.end(JSON.stringify({ status }))
+}
+
 function handler(request, response) {
     if (request.url === '/__livereload') {
         response.writeHead(200, {
@@ -109,6 +124,18 @@ function handler(request, response) {
     } catch (e) {
         return serve404(response)
     }
+
+    if (pathname === '/api/discord') {
+        if (request.method !== 'GET') return response.writeHead(405, { Allow: 'GET' }).end()
+        return servePresence(response)
+    }
+
+    const redirect = redirects.find(rule => rule.source === pathname)
+    if (redirect || /^\/blogs(\/|$)/.test(pathname)) {
+        response.writeHead(redirect ? 307 : 308, { Location: redirect?.destination || "/" })
+        return response.end()
+    }
+    if (/^\/get(\/|$)/.test(pathname)) pathname = "/misc/get"
 
     if (pathname === '/favicon.ico') pathname = '/img/favicon.ico'
 
@@ -156,25 +183,27 @@ function listen(server, port, label) {
         console.error(`[server] ${error.code || 'error'}: ${error.message}`)
         process.exitCode = 1
     })
-    server.listen(port, function () {
-        console.log(`[server] ${label}`)
-    })
+    builder.once('message', () => server.listen(port, () => console.log(`[server] ${label}`)))
 }
+
+const builder = spawn(process.execPath, ['build.js', '--watch'], { stdio: ['inherit', 'inherit', 'inherit', 'ipc'] })
+builder.on('close', code => {
+    if (code) process.exit(code)
+})
 
 let server
 try {
     if (USE_HTTPS) {
         const localCert = loadCert('localhost.pem', 'localhost-key.pem')
-        const tailscaleCert = loadCert(
-            'aitji-box.echo-hadar.ts.net.crt',
-            'aitji-box.echo-hadar.ts.net.key'
-        )
         const contexts = new Map([
             ['localhost', tls.createSecureContext(localCert)],
             ['127.0.0.1', tls.createSecureContext(localCert)],
-            ['box.aitji.xyz', tls.createSecureContext(localCert)],
-            ['aitji-box.echo-hadar.ts.net', tls.createSecureContext(tailscaleCert)]
+            ['box.aitji.xyz', tls.createSecureContext(localCert)]
         ])
+        const tail = 'aitji-box.echo-hadar.ts.net'
+        if (fs.existsSync(`key/${tail}.crt`) && fs.existsSync(`key/${tail}.key`)) {
+            contexts.set(tail, tls.createSecureContext(loadCert(`${tail}.crt`, `${tail}.key`)))
+        }
 
         server = https.createServer({
             ...localCert,
@@ -185,7 +214,8 @@ try {
 
         const redirect = http.createServer(function (request, response) {
             const host = (request.headers.host || 'localhost').replace(/:\d+$/, '')
-            response.writeHead(301, { Location: `https://${host}${request.url}` })
+            const port = PORT === 443 ? '' : ':' + PORT
+            response.writeHead(301, { Location: `https://${host}${port}${request.url}` })
             response.end()
         })
         listen(redirect, HTTP_PORT, `redirecting http://localhost:${HTTP_PORT} to HTTPS`)
@@ -198,11 +228,6 @@ try {
     console.error(`[server] ${error.message}`)
     process.exit(1)
 }
-
-const builder = spawn(process.execPath, ['build.js', '--watch'], { stdio: 'inherit' })
-builder.on('close', function (code) {
-    if (code) console.error(`[build] exited with code ${code}`)
-})
 
 function shutdown() {
     builder.kill()

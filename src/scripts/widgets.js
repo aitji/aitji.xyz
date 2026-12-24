@@ -3,18 +3,20 @@
     window.AITJI = window.AITJI || {}
 
     var DOT = Object.freeze({ online: "#4ade80", idle: "#facc15", dnd: "#f87171", offline: "#6b7280" })
-    var LABEL = Object.freeze({ online: "online", idle: "idle", dnd: "dnd", offline: "offline" })
 
     var clockTimers = {}
     function initClock(elId) {
         var el = document.getElementById(elId)
         if (!el) return
 
-        if (clockTimers[elId]) clearInterval(clockTimers[elId])
+        if (clockTimers[elId]) clearTimeout(clockTimers[elId])
 
-        var tick = function () { el.textContent = AITJI.Utils.getThaiTime() }
+        const tick = () => {
+            const time = AITJI.Utils.getThaiTime()
+            if (time !== el.textContent) el.textContent = time
+            clockTimers[elId] = setTimeout(tick, 60000 - Date.now() % 60000)
+        }
         tick()
-        clockTimers[elId] = setInterval(tick, 1000)
     }
 
     var discordPromise = null
@@ -23,7 +25,7 @@
         if (discordPromise) return discordPromise
 
         discordPromise = (async function () {
-            var status = "offline"
+            var status = null
             try {
                 var res = await fetch("/api/discord")
                 if (res.ok) {
@@ -43,25 +45,13 @@
         if (!slot) return
 
         var status = await fetchDiscordStatus()
-        if (!document.getElementById(containerId)) return
+        if (!slot.isConnected || !status) return
 
-        var pill = document.createElement("span")
-        pill.className = "discord-pill"
-
-        var dot = document.createElement("span")
-        dot.className = "discord-dot"
-        dot.style.background = DOT[status]
-        dot.setAttribute("aria-hidden", "true")
-
-        var label = document.createElement("span")
-        label.className = "discord-label"
-        label.textContent = LABEL[status]
-
-        pill.appendChild(dot)
-        pill.appendChild(label)
-
-        slot.innerHTML = ""
-        slot.appendChild(pill)
+        slot.className = "discord-dot"
+        slot.style.background = DOT[status]
+        slot.title = status
+        slot.setAttribute("aria-label", status)
+        slot.setAttribute("role", "img")
     }
 
     window.AITJI.Widgets = { initClock: initClock, initDiscordPill: initDiscordPill }

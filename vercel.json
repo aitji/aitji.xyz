@@ -23,6 +23,11 @@
             "source": "/dis",
             "destination": "https://discord.gg/YPjawnUnsx",
             "permanent": false
+        },
+        {
+            "source": "/blogs/:path*",
+            "destination": "/",
+            "permanent": true
         }
     ],
     "rewrites": [
@@ -101,7 +106,7 @@
             "headers": [
                 {
                     "key": "Cache-Control",
-                    "value": "public, max-age=2592000, immutable"
+                    "value": "public, max-age=0, must-revalidate"
                 }
             ]
         },

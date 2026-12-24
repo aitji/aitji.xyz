@@ -1,79 +1,43 @@
 (function () {
     "use strict"
-    window.AITJI = window.AITJI || {}
 
-    function build(contentEl, tocMount) {
-        if (!contentEl || !tocMount) return function () { }
-
-        var headings = Array.prototype.slice.call(contentEl.querySelectorAll("h2, h3"))
-        if (!headings.length) {
-            tocMount.innerHTML = ""
-            return function () { }
+    function build(content, nav) {
+        const sections = Array.from(content.querySelectorAll("section[id]"))
+        const list = sections.map(section => {
+            const label = AITJI.Utils.escapeHtml(section.querySelector("h2").textContent)
+            return `<li class="toc-item"><a href="#${section.id}">${label}</a></li>`
+        }).join("")
+        const links = `<ul class="toc-list">${list}</ul>`
+        nav.innerHTML = `<div class="toc-inner"><p class="toc-label">on this page</p>${links}</div>`
+        const mobile = document.createElement("details")
+        mobile.className = "section-menu"
+        mobile.innerHTML = `<summary>on this page</summary>${links}`
+        content.before(mobile)
+        mobile.onclick = event => {
+            if (event.target.closest("a")) mobile.open = false
         }
 
-        var used = {}
-        var items = []
-        headings.forEach(function (h) {
-            var base = AITJI.Utils.slugify(h.textContent)
-            var id = base
-            var n = 2
-            while (used[id]) { id = base + "-" + n; n++ }
-            used[id] = true
-            h.id = id
-            items.push({ id: id, text: h.textContent, level: h.tagName.toLowerCase() })
-        })
-
-        var html = '<div class="toc-inner"><p class="toc-label">on this page</p><ul class="toc-list">'
-        items.forEach(function (it) {
-            html += '<li><a href="#' + it.id + '" class="' + (it.level === "h3" ? "toc-h3" : "") + '" data-toc-id="' + it.id + '">' +
-                AITJI.Utils.escapeHtml(it.text) + "</a></li>"
-        })
-        html += "</ul></div>"
-        tocMount.innerHTML = html
-
-        var links = tocMount.querySelectorAll("a[data-toc-id]")
-        var activeId = null
-        function setActive(id) {
-            if (id === activeId) return
-            activeId = id
-            links.forEach(function (a) {
-                a.classList.toggle("active", a.dataset.tocId === id)
-            })
+        const items = nav.querySelectorAll("li")
+        let active
+        const update = () => {
+            if (!nav.offsetWidth) return
+            const edge = document.querySelector(".site-header").offsetHeight + 48
+            const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+            const index = atEnd ? sections.length - 1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= edge)
+            const next = items[Math.max(index, 0)]
+            if (active === next) return
+            active?.classList.remove("is-active")
+            next.classList.add("is-active")
+            active = next
         }
-
-        function lineY() {
-            var header = document.querySelector(".site-header")
-            return (header ? header.offsetHeight : 0) + 48
-        }
-
-        function updateActive() {
-            var line = lineY()
-            var current = headings[0]
-            for (var i = 0; i < headings.length; i++) {
-                if (headings[i].getBoundingClientRect().top <= line) current = headings[i]
-                else break
-            }
-            setActive(current.id)
-        }
-
-        setActive(items[0].id)
-        updateActive()
-
-        var ticking = false
-        function onScroll() {
-            if (ticking) return
-            ticking = true
-            requestAnimationFrame(function () { updateActive(); ticking = false })
-        }
-
-        window.addEventListener("scroll", onScroll, { passive: true })
-        window.addEventListener("resize", onScroll)
-
-        return function cleanup() {
-            window.removeEventListener("scroll", onScroll)
-            window.removeEventListener("resize", onScroll)
+        update()
+        window.addEventListener("scroll", update, { passive: true })
+        window.addEventListener("resize", update)
+        return () => {
+            window.removeEventListener("scroll", update)
+            window.removeEventListener("resize", update)
         }
     }
 
-    window.AITJI.TOC = { build: build }
+    window.AITJI.TOC = { build }
 })()

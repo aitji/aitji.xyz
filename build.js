@@ -50,8 +50,8 @@ const bannerText = `
 
 const banner = {
     html: `<!--${bannerText}-->\n`,
-    js: '', // /**${bannerText}*/\n
-    css: '' // /*${bannerText}*/\n
+    js: `/**${bannerText}*/\n`,
+    css: `/*${bannerText}*/\n`
 }
 
 const minifyJSONFile = async file => {
@@ -64,9 +64,47 @@ const minifyJSONFile = async file => {
     }
 }
 
+const cdn = 'https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/'
+const stylesheet = cdn + 'dye/aitji.css?v=2'
+const assets = [
+    'fonts/syne-latin-wght-normal.woff2',
+    'fonts/dm-sans-latin-wght-normal.woff2',
+    'fonts/dm-mono-latin-400-normal.woff2',
+    'img/icons/email.svg'
+]
+
+let useCDN = false
+async function checkCDN() {
+    if (WATCH || process.env.AITJI_OFFLINE === '1') return false
+    const signal = AbortSignal.timeout(5000)
+    try {
+        const response = await fetch(stylesheet, { signal })
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const css = await response.text()
+        const urls = new Set(Array.from(css.matchAll(/url\(["']?(\.\.\/[^"')]+)["']?\)/g), m => new URL(m[1], stylesheet).href))
+        for (const asset of assets) {
+            if (!urls.has(cdn + asset)) throw new Error(`unexpected path for ${asset}`)
+        }
+        await Promise.all(assets.map(async asset => {
+            const res = await fetch(cdn + asset, { method: 'HEAD', signal })
+            const mime = asset.endsWith('.woff2') ? 'font/woff2' : 'image/svg+xml'
+            if (!res.ok || !res.headers.get('content-type')?.startsWith(mime)) throw new Error(`unavailable ${asset}`)
+        }))
+        console.log('[styles] verified aBit@bundle on jsDelivr')
+        return true
+    } catch (error) {
+        console.warn(`[styles] using packaged aBit CSS (${error.message})`)
+        return false
+    }
+}
+
 const minifyHTMLFile = async file => {
     try {
         let src = fs.readFileSync(file, 'utf8')
+        if (useCDN) {
+            src = src.replace('href="/aitji.css"', `href="${stylesheet}" onerror="this.onerror=null;this.href='/aitji.css'"`)
+                .replace('href="/fonts/syne-latin-wght-normal.woff2"', `href="${cdn}fonts/syne-latin-wght-normal.woff2"`)
+        }
         if (!WATCH) {
             if (headTag) src = src.replace('</head>', `${headTag}</head>`)
             if (bodyTag) src = src.replace('</body>', `${bodyTag}</body>`)
@@ -118,6 +156,7 @@ const processFile = async (src, out) => {
     ensure(path.dirname(out))
 
     if (src.endsWith('.html')) {
+        if (src === path.join(SRC, '404.html')) return
         fs.copyFileSync(src, out)
         await minifyHTMLFile(out)
         return
@@ -181,8 +220,6 @@ function loadRuntime() {
 
     const files = [
         'src/scripts/utils.js',
-        'src/scripts/project-ui.js',
-        'src/data/blogs.js',
         'src/scripts/page-templates.js'
     ]
 
@@ -219,6 +256,12 @@ let repoCache = null
 const loadRepos = async (refresh = false) => {
     if (repoCache && !refresh) return repoCache
 
+    let snapshot = []
+    try {
+        const data = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'repos.json'), 'utf8'))
+        if (Array.isArray(data)) snapshot = data
+    } catch (error) { console.warn('[ssg] missing project snapshot:', error.message) }
+
     const source = process.env.AITJI_OFFLINE === '1' ? [] : [
         process.env.AITJI_REPOS_URL,
         'https://cdn.jsdelivr.net/gh/aitji/aitji.xyz@data/repos.json',
@@ -229,6 +272,8 @@ const loadRepos = async (refresh = false) => {
         try {
             const data = await fetchJSON(src)
             if (Array.isArray(data)) {
+                const languages = new Map(snapshot.map(repo => [repo.name, repo.languages]))
+                for (const repo of data) repo.languages ??= languages.get(repo.name)
                 repoCache = sortRepos(data)
                 console.log(`[ssg] loaded ${repoCache.length} projects from ${src}`)
                 return repoCache
@@ -238,12 +283,7 @@ const loadRepos = async (refresh = false) => {
         }
     }
 
-    const fallback = path.join(SRC, 'data', 'repos.json')
-    try {
-        const data = JSON.parse(fs.readFileSync(fallback, 'utf8'))
-        repoCache = sortRepos(Array.isArray(data) ? data : [])
-    } catch { repoCache = [] }
-
+    repoCache = sortRepos(snapshot)
     console.warn(`[ssg] using local project snapshot (${repoCache.length} projects)`)
     return repoCache
 }
@@ -299,6 +339,8 @@ const writePage = async (page) => {
 const validateSSG = pages => {
     const required = [
         '404.html',
+        'aitji.css',
+        ...assets,
         'manifest.webmanifest',
         'opensearch.xml',
         'humans.txt',
@@ -351,7 +393,6 @@ const sitemapXML = (pages) => {
 const genSSG = async (refresh = false) => {
     const AITJI = loadRuntime()
     const template = AITJI.PageTemplates
-    const blog = (AITJI.BLOGS || []).slice()
     const repos = await loadRepos(refresh)
     const today = new Date().toISOString().slice(0, 10)
 
@@ -359,29 +400,22 @@ const genSSG = async (refresh = false) => {
         {
             route: '/',
             title: 'aitji',
-            description: 'self-taught developer. sort of full-stack web dev.',
-            content: template.home(repos, 6),
+            description: 'i\'m aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website.',
+            content: template.home(),
             lastmod: today
         },
         {
             route: '/about',
             title: 'about',
-            description: "more about aitji - background, skills, and what i'm currently working on.",
+            description: "why i built 7TV Anywhere, why i write in lowercase and the tools i use.",
             content: template.about(),
             lastmod: today
         },
         {
-            route: '/blogs',
-            title: 'blogs',
-            description: 'notes on things aitji built, broke, or thought about for too long.',
-            content: template.blogs(),
-            lastmod: blog.reduce((latest, post) => post.date > latest ? post.date : latest, today)
-        },
-        {
             route: '/projects',
             title: 'projects',
-            description: 'things aitji built, mostly for fun, occasionally on purpose.',
-            content: template.projects(repos, 'all'),
+            description: 'try 7TV emotes, watch a Bedrock add-on in action and browse my projects.',
+            content: template.projects(repos),
             lastmod: today
         },
         {
@@ -400,15 +434,6 @@ const genSSG = async (refresh = false) => {
         }
     ]
 
-    for (const post of blog) pages.push({
-        route: `/blogs/${post.slug}`,
-        title: post.title,
-        description: post.excerpt,
-        type: 'article',
-        content: template.blogPost(post.slug).html,
-        lastmod: post.date
-    })
-
     for (const repo of repos) {
         const slug = AITJI.Utils.slugify(repo.name)
         if (!slug) continue
@@ -420,6 +445,11 @@ const genSSG = async (refresh = false) => {
             lastmod: String(repo.updated || repo.updated_at || repo.pushed_at || today).slice(0, 10)
         })
     }
+
+    const missing = fs.readFileSync(path.join(SRC, '404.html'), 'utf8')
+    const out = path.join(OUT, '404.html')
+    fs.writeFileSync(out, replaceTag(missing, /<main><\/main>/, `<main>${template.notFound()}</main>`))
+    await minifyHTMLFile(out)
 
     for (const page of pages) await writePage(page)
 
@@ -472,12 +502,20 @@ const main = async () => {
     if (!WATCH) emptyDir(OUT)
     else ensure(OUT)
 
+    // for me only :p
+    if (fs.existsSync('../aBit/dye/aitji.css')) {
+        await import('./styles.js')
+    }
+
+    useCDN = await checkCDN()
     await walk(SRC)
     copyRoot('img')
     await genSSG()
 
-    if (WATCH) startWatch()
-    else console.log('Build complete.')
+    if (WATCH) {
+        startWatch()
+        process.send?.('ready')
+    } else console.log('Build complete.')
 }
 
 main().catch(error => {

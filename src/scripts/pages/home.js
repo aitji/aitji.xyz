@@ -1,38 +1,47 @@
 (function () {
     "use strict"
-    window.AITJI = window.AITJI || {}
 
-    const projectLimit = () => window.screen && window.screen.availWidth < 580 ? 4 : 6
-    async function rePro() {
-        var grid = document.getElementById("home-projects-grid")
-        if (!grid) return
-
-        try {
-            var repo = await AITJI.Data.fetchRepos()
-            grid = document.getElementById("home-projects-grid")
-            if (!grid) return
-            grid.innerHTML = repo.slice(0, projectLimit()).map(AITJI.ProjectUI.cardHTML).join("")
-        } catch (e) {
-            grid = document.getElementById("home-projects-grid")
-            if (grid && !grid.querySelector(".project-card:not(.skeleton-card)")) {
-                grid.innerHTML = '<p class="empty-state">couldn\'t load repos :(</p>'
-            }
-        }
-    }
-
-    function mount() {
-        AITJI.Widgets.initClock("hero-clock")
+    const mount = container => {
         AITJI.Widgets.initDiscordPill("hero-discord-slot")
-        rePro()
+        const pet = container.querySelector(".pet")
+        const status = container.querySelector('[role="status"]')
+        const dialog = container.querySelector("dialog")
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+        let count = 0
+
+        pet.onclick = () => {
+            count++
+            status.textContent = count + (count === 1 ? " pet" : " pets")
+            if (reduced.matches) return
+
+            const heart = document.createElement("span")
+            heart.textContent = "<3"
+            heart.setAttribute("aria-hidden", "true")
+            pet.append(heart)
+            const drift = Math.random() * 50 - 25
+            heart.animate([
+                { transform: "scale(.7)" },
+                { transform: "translateY(-12px)", offset: .3 },
+                { transform: `translate(${drift}px, -50px)`, opacity: 0 }
+            ], { duration: 900, easing: "ease-out" }).onfinish = () => heart.remove()
+        }
+
+        container.querySelector(".enlarge").onclick = () => {
+            dialog.querySelector("img").src = "/img/mewo.jpg"
+            dialog.showModal()
+        }
+        dialog.onclick = event => {
+            if (event.target === dialog) dialog.close()
+        }
     }
 
     AITJI.Router.registerView("home", {
         title: "aitji",
-        description: "self-taught developer. sort of full-stack web dev.",
-        render: function (container) {
-            container.innerHTML = AITJI.PageTemplates.home([], projectLimit())
-            mount()
+        description: "i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website.",
+        render(container) {
+            container.innerHTML = AITJI.PageTemplates.home()
+            mount(container)
         },
-        mount: mount
+        mount
     })
 })()
