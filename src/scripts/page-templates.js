@@ -115,10 +115,10 @@
                     <p>i make browser extensions, Minecraft <span class="keep">add-ons</span>
                        and the occasional website. like this one <span>:P</span></p>
                     <div class="socials-row">
-                        <a class="meet" href="/about">more about me ${AITJI.Utils.iconSpan("arrow-left")}</a>
                         <a class="social-btn" href="https://github.com/aitji" aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
                         <a class="social-btn" href="https://www.youtube.com/@aitji-gamer" aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
                         <a class="social-btn" href="/discord" data-external aria-label="discord">${AITJI.Utils.iconSpan("discord")}<span id="hero-discord-slot"></span></a>
+                        <a class="meet" href="/about">${AITJI.Utils.iconSpan("arrow-left")}</a>
                     </div>
                 </div>
                 <div class="photo">
