@@ -1,12 +1,25 @@
 [
   {
+    "name": "QoF",
+    "description": "A Minecraft Bedrock achievement friendly addon that adds small vanilla-friendly features.",
+    "url": "https://github.com/aitji/QoF",
+    "homepage": "https://qof.aitji.xyz",
+    "language": "",
+    "stars": 7,
+    "updated": "2026-12-24T11:06:46Z",
+    "languages": []
+  },
+  {
     "name": "aBit",
     "description": "aitji's dye&trick bundle",
     "url": "https://github.com/aitji/aBit",
     "homepage": "https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/dye/global.css",
     "language": "CSS",
     "stars": 0,
-    "updated": "2026-12-06T17:44:38Z"
+    "updated": "2026-12-06T17:44:38Z",
+    "languages": [
+      "CSS"
+    ]
   },
   {
     "name": "grab-web",
@@ -15,7 +28,13 @@
     "homepage": "http://100.93.250.33:8787",
     "language": "Go",
     "stars": 0,
-    "updated": "2026-12-06T14:30:05Z"
+    "updated": "2026-12-06T14:30:05Z",
+    "languages": [
+      "Go",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "name": "aCSS",
@@ -24,7 +43,10 @@
     "homepage": "",
     "language": "CSS",
     "stars": 0,
-    "updated": "2026-11-26T08:06:43Z"
+    "updated": "2026-11-26T08:06:43Z",
+    "languages": [
+      "CSS"
+    ]
   },
   {
     "name": "CoM",
@@ -33,7 +55,8 @@
     "homepage": "",
     "language": "",
     "stars": 0,
-    "updated": "2026-11-14T16:31:29Z"
+    "updated": "2026-11-14T16:31:29Z",
+    "languages": []
   },
   {
     "name": "thatako.net",
@@ -42,7 +65,12 @@
     "homepage": "https://thatako.net",
     "language": "JavaScript",
     "stars": 1,
-    "updated": "2026-11-12T09:47:43Z"
+    "updated": "2026-11-12T09:47:43Z",
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "name": "aitji",
@@ -51,7 +79,8 @@
     "homepage": "https://github.com/aitji",
     "language": "",
     "stars": 0,
-    "updated": "2026-11-12T06:46:01Z"
+    "updated": "2026-11-12T06:46:01Z",
+    "languages": []
   },
   {
     "name": "tpsc-livestream",
@@ -60,7 +89,12 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-11-09T10:38:30Z"
+    "updated": "2026-11-09T10:38:30Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "name": "qof.aitji.xyz",
@@ -69,16 +103,12 @@
     "homepage": "https://qof.aitji.xyz",
     "language": "HTML",
     "stars": 0,
-    "updated": "2026-11-08T12:17:52Z"
-  },
-  {
-    "name": "QoF",
-    "description": "A Minecraft Bedrock addon that adds small vanilla-friendly features. Each module is configurable through the in-game pack settings panel.",
-    "url": "https://github.com/aitji/QoF",
-    "homepage": "https://qof.aitji.xyz",
-    "language": "",
-    "stars": 7,
-    "updated": "2026-11-06T06:44:14Z"
+    "updated": "2026-11-08T12:17:52Z",
+    "languages": [
+      "HTML",
+      "JavaScript",
+      "CSS"
+    ]
   },
   {
     "name": "songs.thatako.net",
@@ -87,7 +117,13 @@
     "homepage": "https://songs.thatako.net",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-11-06T03:29:49Z"
+    "updated": "2026-11-06T03:29:49Z",
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "name": "aitji.xyz",
@@ -96,7 +132,12 @@
     "homepage": "https://aitji.xyz",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-11-01T13:25:16Z"
+    "updated": "2026-11-01T13:25:16Z",
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "TypeScript"
+    ]
   },
   {
     "name": "brute-force",
@@ -105,7 +146,10 @@
     "homepage": "",
     "language": "Python",
     "stars": 0,
-    "updated": "2026-10-25T01:54:19Z"
+    "updated": "2026-10-25T01:54:19Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "name": "practice",
@@ -114,7 +158,10 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-10-25T01:50:47Z"
+    "updated": "2026-10-25T01:50:47Z",
+    "languages": [
+      "JavaScript"
+    ]
   },
   {
     "name": "anti-roblox",
@@ -123,7 +170,10 @@
     "homepage": "",
     "language": "Python",
     "stars": 3,
-    "updated": "2026-10-25T01:46:10Z"
+    "updated": "2026-10-25T01:46:10Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "name": "id.thatako.net",
@@ -132,7 +182,10 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 1,
-    "updated": "2026-10-24T01:34:19Z"
+    "updated": "2026-10-24T01:34:19Z",
+    "languages": [
+      "JavaScript"
+    ]
   },
   {
     "name": "7tv-anywhere",
@@ -141,7 +194,12 @@
     "homepage": "https://aitji.xyz/get/7tv",
     "language": "JavaScript",
     "stars": 1,
-    "updated": "2026-08-20T14:24:33Z"
+    "updated": "2026-08-20T14:24:33Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "name": "addon",
@@ -150,7 +208,12 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 3,
-    "updated": "2026-07-17T02:52:24Z"
+    "updated": "2026-07-17T02:52:24Z",
+    "languages": [
+      "JavaScript",
+      "mcfunction",
+      "Python"
+    ]
   },
   {
     "name": "tools",
@@ -159,7 +222,11 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-03-26T11:58:59Z"
+    "updated": "2026-03-26T11:58:59Z",
+    "languages": [
+      "JavaScript",
+      "Python"
+    ]
   },
   {
     "name": "api.thatako.net",
@@ -168,7 +235,10 @@
     "homepage": "",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-03-16T16:04:23Z"
+    "updated": "2026-03-16T16:04:23Z",
+    "languages": [
+      "JavaScript"
+    ]
   },
   {
     "name": "status.thatako.net",
@@ -177,6 +247,11 @@
     "homepage": "https://status.thatako.net",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-03-06T16:28:04Z"
+    "updated": "2026-03-06T16:28:04Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   }
 ]
