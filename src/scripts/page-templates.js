@@ -61,7 +61,7 @@
         { name: "picker", role: "pixel", github: "pickerth-12" },
         { name: "mineners", role: "math", github: "minenersGaming" },
         { name: "encyptAES", role: "network", github: "encyptAES" },
-        { name: "n1gh7shadez", role: "gaming", site: "https://n1gh7shadez.vercel.app" },
+        { name: "n1gh7shadez", role: "gaming", site: "https://n1gh7shadez.aitji.xyz" },
         { name: "t4nluxz", role: "pvp", github: "t4nluxz7-bot" },
         { name: "vongwean", role: "art", photo: "vw" }
     ]
