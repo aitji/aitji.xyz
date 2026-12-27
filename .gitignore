@@ -13,3 +13,5 @@ key/
 public/
 .env*
 yarn.lock
+.cloudflare/
+.dev.vars*

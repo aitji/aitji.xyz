@@ -10,7 +10,9 @@
     "dev": "node server.js --https",
     "dev_http": "node server.js",
     "tls": "cd key && mkcert -cert-file localhost.pem -key-file localhost-key.pem localhost 127.0.0.1 box.aitji.xyz 100.93.138.17 && tailscale cert aitji-box.echo-hadar.ts.net",
-    "styles": "node styles.js"
+    "styles": "node styles.js",
+    "build:cf": "npm run build && node cloudflare/build.js",
+    "deploy:cf": "cf deploy --prebuilt"
   },
   "imports": {
     "#api/*": "./api/*"
@@ -23,7 +25,9 @@
     "terser": "^5.46.0"
   },
   "devDependencies": {
-    "@vercel/node": "^3.0.1"
+    "@cloudflare/build-output-utils": "1.0.5",
+    "@vercel/node": "^3.0.1",
+    "cf": "1.4.0"
   },
   "allowScripts": {
     "esbuild@0.14.47": true,

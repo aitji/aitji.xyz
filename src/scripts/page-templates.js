@@ -393,22 +393,22 @@
     function privacy() {
         return (
             '<div class="legal-page wide with-toc"><div>' +
-            '<p class="legal-stamp">last updated 21 october 2026</p>' +
+            '<p class="legal-stamp">last updated 27 december 2026</p>' +
             '<h1 class="page-title">privacy</h1>' +
             '<p class="legal-intro">this is a small personal site. it has no accounts, payments, advertising, or form that asks for personal details. some technical data is still processed so pages can load and stay secure. there is no analytics or tracking script on this site.</p>' +
             '<div class="legal-content">' +
             '<section class="legal-section legal-callout" id="summary"><h2>the useful summary</h2>' +
-            '<p>vercel handles normal web requests. cloudflare manages the domain, with some DNS records served through google. this site does not use analytics and does not set tracking cookies.</p>' +
+            '<p>cloudflare hosts aitji.xyz and manages the domain, with some DNS records served through google. this site does not use analytics and does not set tracking cookies.</p>' +
             '</section>' +
             '<section class="legal-section" id="collected"><h2>what gets processed</h2><ul>' +
             '<li><strong>request data:</strong> hosting and network providers can receive your IP address, requested URL, timestamps, browser or device details, approximate location derived from IP, and security, error, or performance information.</li>' +
             '<li><strong>browser storage:</strong> <code>sessionStorage</code> keeps a repository-data cache for about five minutes. the schedule tool stores its timetable and reduction setting in <code>localStorage</code>.</li>' +
-            '<li><strong>public project and status data:</strong> project listings normally load from a file served by this site; if that fails, your browser may request the same public data directly from jsdelivr (a CDN that mirrors public github content), or a server-side api on this site fetches it from github instead. discord status always goes through a server-side api on this site, which checks a public lanyard endpoint and falls back to a direct bot connection if lanyard is unavailable, so your browser does not contact discord or lanyard directly. visitors are not asked to sign in to github or discord or provide credentials.</li>' +
+            '<li><strong>public project and status data:</strong> project listings normally load from a file served by this site; if that fails, your browser may request the same public data directly from jsdelivr (a CDN that mirrors public github content), or a server-side api on this site fetches it from github instead. discord status always goes through a server-side api on this site, which checks a public lanyard endpoint and can show a cached status for up to ten minutes if lanyard is unavailable, so your browser does not contact discord or lanyard directly. visitors are not asked to sign in to github or discord or provide credentials.</li>' +
             '</ul></section>' +
             '<section class="legal-section" id="providers"><h2>services involved</h2><div class="legal-provider-list">' +
-            '<div class="legal-provider"><p class="legal-provider-name">vercel</p><p>hosts the static site and API routes, serves files through its network, and may keep operational or security logs. <a href="https://vercel.com/legal/privacy-notice" rel="noopener">vercel privacy</a></p></div>' +
+            '<div class="legal-provider"><p class="legal-provider-name">vercel</p><p>hosts development previews and may keep operational or security logs for those previews. <a href="https://vercel.com/legal/privacy-notice" rel="noopener">vercel privacy</a></p></div>' +
             '<div class="legal-provider"><p class="legal-provider-name">google</p><p>serves some DNS records for this domain. <a href="https://policies.google.com/privacy" rel="noopener">google privacy</a></p></div>' +
-            '<div class="legal-provider"><p class="legal-provider-name">cloudflare</p><p>manages the domain and most DNS records. if a DNS record is proxied, cloudflare may also process connection and request metadata. <a href="https://www.cloudflare.com/policies/privacy/" rel="noopener">cloudflare privacy</a></p></div>' +
+            '<div class="legal-provider"><p class="legal-provider-name">cloudflare</p><p>serves the site and its api routes, manages most DNS records, and may process request metadata and keep operational or security logs. <a href="https://www.cloudflare.com/policies/privacy/" rel="noopener">cloudflare privacy</a></p></div>' +
             '<div class="legal-provider"><p class="legal-provider-name">github, jsdelivr, discord, and lanyard</p><p>provide public project or status information used by parts of the site. github and jsdelivr may receive a request directly from your browser if the cached copy on this site is unavailable; discord and lanyard are only ever contacted by a server-side api on this site, not by your browser directly. their own policies apply when they receive a request.</p></div>' +
             '</div></section>' +
             '<section class="legal-section" id="cookies"><h2>cookies and choices</h2>' +
