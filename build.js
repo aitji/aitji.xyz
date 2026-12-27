@@ -323,6 +323,8 @@ const genDoc = ({ route, title, description, content, type = 'website' }) => {
     html = replaceTag(html, /<meta property="og:description" content="[^"]*"\s*\/>/i, `<meta property="og:description" content="${escAttribute(description)}" />`)
     html = replaceTag(html, /<meta property="og:url" content="[^"]*"\s*\/>/i, `<meta property="og:url" content="${canonical}" />`)
     html = replaceTag(html, /<meta property="og:type" content="[^"]*"\s*\/>/i, `<meta property="og:type" content="${type}" />`)
+    html = replaceTag(html, /<meta name="twitter:title" content="[^"]*"\s*\/>/i, `<meta name="twitter:title" content="${escAttribute(fullTitle)}" />`)
+    html = replaceTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/i, `<meta name="twitter:description" content="${escAttribute(description)}" />`)
     html = replaceTag(html, /<body>/i, `<body data-prerendered-route="${escAttribute(route)}" data-route="${routeGroup(route)}">`)
     html = replaceTag(html, /<main id="view"><\/main>/i, `<main id="view">${content}</main>`)
 
@@ -400,7 +402,7 @@ const genSSG = async (refresh = false) => {
         {
             route: '/',
             title: 'aitji',
-            description: 'i\'m aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website.',
+            description: template.homeDescription,
             content: template.home(),
             lastmod: today
         },

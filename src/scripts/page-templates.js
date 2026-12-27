@@ -107,13 +107,14 @@
         return `<img class="cover" src="${file}-small.webp" ${sizes} loading="lazy" decoding="async" width="676" height="${item.art === "7tv" ? 270 : 319}" alt="" />`
     }
 
+    const homeDescription = "self-taught developer. mostly web, sometimes minecraft."
+
     const home = () => `
         <div class="page">
             <section class="hero wide" aria-labelledby="hello">
                 <div class="intro">
                     <h1 id="hello">hey, i'm <span>aitji</span></h1>
-                    <p>i make browser extensions, Minecraft <span class="keep">add-ons</span>
-                       and the occasional website. like this one <span>:P</span></p>
+                    <p>${homeDescription}</p>
                     <div class="socials-row">
                         <a class="social-btn" href="https://github.com/aitji" aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
                         <a class="social-btn" href="https://www.youtube.com/@aitji-gamer" aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
@@ -442,6 +443,7 @@
     }
 
     window.AITJI.PageTemplates = {
+        homeDescription,
         home: home,
         about: about,
         projects: projects,

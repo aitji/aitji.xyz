@@ -1,13 +1,13 @@
 {
   "name": "aitji.xyz",
   "short_name": "aitji",
-  "description": "aitji's personal site and projects.",
+  "description": "self-taught developer. mostly web, sometimes minecraft.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0c0a0b",
-  "theme_color": "#c8496a",
+  "theme_color": "#c8496b",
   "orientation": "any",
   "categories": [
     "developer",

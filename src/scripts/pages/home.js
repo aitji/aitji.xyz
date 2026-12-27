@@ -37,7 +37,7 @@
 
     AITJI.Router.registerView("home", {
         title: "aitji",
-        description: "i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website.",
+        description: AITJI.PageTemplates.homeDescription,
         render(container) {
             container.innerHTML = AITJI.PageTemplates.home()
             mount(container)

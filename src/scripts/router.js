@@ -66,11 +66,15 @@
 
         var title = meta.title || "aitji"
         var fullTitle = title === "aitji" ? "aitji" : title + " - aitji"
-        var description = meta.description || "i'm aitji. i make Minecraft Bedrock add-ons, browser extensions and the occasional website."
+        var description = meta.description || AITJI.PageTemplates.homeDescription
         var canonical = new URL(meta.pathname || location.pathname, location.origin).href
 
         document.title = fullTitle
         setAtt('meta[name="description"]', "content", description)
+        setAtt('meta[name="theme-color"]', "content", "#c8496b")
+        setAtt('meta[name="msapplication-TileColor"]', "content", "#c8496b")
+        setAtt('meta[name="twitter:title"]', "content", fullTitle)
+        setAtt('meta[name="twitter:description"]', "content", description)
         setAtt('link[rel="canonical"]', "href", canonical)
         setAtt('meta[property="og:title"]', "content", fullTitle)
         setAtt('meta[property="og:description"]', "content", description)
