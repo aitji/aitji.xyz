@@ -210,7 +210,7 @@
         catch { return false }
         if (/^\/(blogs|discord|gg|dis|dsc|get)(\/|$)/.test(url.pathname)) return false
         if (/\.[a-z0-9]+$/i.test(url.pathname)) return false
-        return url.origin === location.origin
+        return url.origin === location.origin && !!matchRoute(url.pathname)
     }
 
     function navigate(path, opts) {

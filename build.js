@@ -446,9 +446,8 @@ const genSSG = async (refresh = false) => {
         })
     }
 
-    const missing = fs.readFileSync(path.join(SRC, '404.html'), 'utf8')
     const out = path.join(OUT, '404.html')
-    fs.writeFileSync(out, replaceTag(missing, /<main><\/main>/, `<main>${template.notFound()}</main>`))
+    fs.copyFileSync(path.join(SRC, '404.html'), out)
     await minifyHTMLFile(out)
 
     for (const page of pages) await writePage(page)

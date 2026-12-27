@@ -17,10 +17,9 @@
         if (!document.querySelector(".detail-loading")) return
 
         var repo = repos.find(function (item) { return AITJI.Utils.slugify(item.name) === params.slug })
-        onRepo = repo || null
-        container.innerHTML = repo
-            ? AITJI.PageTemplates.projectDetail(repo)
-            : AITJI.PageTemplates.projectNotFound()
+        if (!repo) return window.location.reload()
+        onRepo = repo
+        container.innerHTML = AITJI.PageTemplates.projectDetail(repo)
 
     }
 
