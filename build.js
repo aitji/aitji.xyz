@@ -282,6 +282,7 @@ const loadRepos = async (isRepoList, refresh = false) => {
             for (const repo of data) {
                 repo.languages ??= saved.get(repo.name)?.languages
                 repo.files ??= saved.get(repo.name)?.files
+                if (repo.release === undefined) repo.release = saved.get(repo.name)?.release
             }
             repoCache = sortRepos(data)
             console.log(`[ssg] loaded ${repoCache.length} projects from ${src}`)

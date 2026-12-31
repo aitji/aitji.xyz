@@ -96,7 +96,7 @@
 
         reposPromise = (async function () {
             try {
-                var cached = sessionStorage.getItem("aitji:repos:v3")
+                var cached = sessionStorage.getItem("aitji:repos:v4")
                 if (cached) {
                     var parsed = JSON.parse(cached)
                     if (Date.now() - parsed.t < REPO_TTL && isRepoList(parsed.data)) return parsed.data
@@ -129,7 +129,7 @@
             })
 
             try {
-                sessionStorage.setItem("aitji:repos:v3",
+                sessionStorage.setItem("aitji:repos:v4",
                     JSON.stringify({
                         t: Date.now(),
                         data: data

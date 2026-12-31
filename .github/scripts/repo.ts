@@ -31,6 +31,7 @@ interface CleanRepo {
   branch: string
   archived: boolean
   files?: { readme?: string, license?: string }
+  release?: string | null
   stars: number
   updated: string
 }
@@ -84,6 +85,14 @@ async function fetchRepos(): Promise<void> {
       }
     } catch (error) {
       console.warn(`Could not load files for ${repo.name}`, error)
+    }
+    try {
+      const res = await fetch(api + "/releases/latest", { headers, signal: AbortSignal.timeout(8000) })
+      if (res.status === 404) repo.release = null
+      else if (res.ok) repo.release = (await res.json()).tag_name
+      else throw new Error(`HTTP ${res.status}`)
+    } catch (error) {
+      console.warn(`Could not load the latest release for ${repo.name}`, error)
     }
   }
 
