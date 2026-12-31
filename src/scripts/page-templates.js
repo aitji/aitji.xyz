@@ -175,7 +175,7 @@
         <div class="about-page wide">
             <header class="profile">
                 <button class="portrait" type="button" aria-label="show full avatar" aria-pressed="false">
-                    <span class="handle" aria-hidden="true"><img src="/img/profile.webp" alt="" width="168" height="168" /></span>
+                    <span class="handle" aria-hidden="true"><img src="/img/profile.webp" fetchpriority="high" alt="" width="168" height="168" /></span>
                 </button>
                 <div>
                     <h1 class="page-title">about <span class="accent">me</span></h1>
