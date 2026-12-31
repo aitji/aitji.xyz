@@ -245,11 +245,10 @@
         const description = item?.description || summaries[slug] || repo.description
         const updated = repo.updated || repo.updated_at || repo.pushed_at
         const languages = repoLanguages(repo)
-        const visible = compact ? languages.slice(0, 1) : languages
         const meta = `
             <div class="post-card-top">
                 ${repo.archived ? '<span class="archive-tag">archived</span>' : ""}
-                ${visible.map(lang => `<span><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
+                ${languages.map((lang, i) => `<span data-language="${u.escapeHtml(lang)}" ${compact && i ? "hidden" : ""}><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
                 ${repo.stars > 0 ? `<span>★ ${repo.stars} ${repo.stars === 1 ? "star" : "stars"}</span>` : ""}
                 ${updated ? `<span>${u.iconSpan("calendar")}${u.formatDate(String(updated).slice(0, 10))}</span>` : ""}
             </div>`

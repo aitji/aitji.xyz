@@ -60,6 +60,7 @@
         const cards = Array.from(container.querySelectorAll(".post-card"), card => ({
             card,
             languages: card.dataset.lang.split(","),
+            labels: card.querySelectorAll("[data-language]"),
             text: [card.pathname, card.querySelector(".project-copy").textContent, card.dataset.lang].join(" ").toLowerCase()
         }))
         const buttons = Array.from(filters.querySelectorAll("button"))
@@ -71,9 +72,12 @@
         const update = () => {
             const query = search.value.trim().toLowerCase()
             let total = 0
-            for (const { card, text, languages } of cards) {
+            for (const { card, text, languages, labels } of cards) {
                 card.hidden = (language !== "all" && !languages.includes(language)) || !text.includes(query)
-                if (!card.hidden) total++
+                if (card.hidden) continue
+                const shown = language === "all" ? languages[0] : language
+                for (const label of labels) label.hidden = label.dataset.language !== shown
+                total++
             }
             for (const button of buttons) {
                 const active = button.dataset.lang === language
