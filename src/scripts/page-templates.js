@@ -108,6 +108,20 @@
     }
 
     const homeDescription = "self-taught developer. mostly web, sometimes minecraft."
+    const pageMeta = {
+        about: {
+            title: "about me",
+            description: "how i got into coding, why i built 7TV Anywhere and Quality of Feature, and the tools i use for web and Minecraft projects."
+        },
+        projects: {
+            title: "web projects and Minecraft add-ons",
+            description: "try 7TV emotes, watch a Minecraft Bedrock add-on in action and browse my projects by language. read the docs and licenses here."
+        },
+        privacy: {
+            title: "privacy policy",
+            description: "what aitji.xyz stores in your browser, how project files and Discord status load, and how to reach me about privacy."
+        }
+    }
 
     const home = () => `
         <div class="page">
@@ -119,7 +133,7 @@
                         <a class="social-btn" href="https://github.com/aitji" aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
                         <a class="social-btn" href="https://www.youtube.com/@aitji-gamer" aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
                         <a class="social-btn" href="/discord" data-external aria-label="discord">${AITJI.Utils.iconSpan("discord")}<span id="hero-discord-slot"></span></a>
-                        <a class="meet" href="/about">${AITJI.Utils.iconSpan("arrow-left")}</a>
+                        <a class="meet" href="/about">about me ${AITJI.Utils.iconSpan("arrow-left")}</a>
                     </div>
                 </div>
                 <div class="photo">
@@ -436,7 +450,7 @@
     function privacy() {
         return (
             '<div class="legal-page wide with-toc"><div>' +
-            '<p class="legal-stamp">last updated 27 december 2026</p>' +
+            '<p class="legal-stamp">last updated 31 december 2026</p>' +
             '<h1 class="page-title">privacy</h1>' +
             '<p class="legal-intro">this is a small personal site. it has no accounts, payments, advertising, or form that asks for personal details. some technical data is still processed so pages can load and stay secure. there is no analytics or tracking script on this site.</p>' +
             '<div class="legal-content">' +
@@ -446,13 +460,14 @@
             '<section class="legal-section" id="collected"><h2>what gets processed</h2><ul>' +
             '<li><strong>request data:</strong> hosting and network providers can receive your IP address, requested URL, timestamps, browser or device details, approximate location derived from IP, and security, error, or performance information.</li>' +
             '<li><strong>browser storage:</strong> <code>sessionStorage</code> keeps a repository-data cache for about five minutes. the schedule tool stores its timetable and reduction setting in <code>localStorage</code>.</li>' +
-            '<li><strong>public project and status data:</strong> project listings normally load from a file served by this site; if that fails, your browser may request the same public data directly from jsdelivr (a CDN that mirrors public github content), or a server-side api on this site fetches it from github instead. discord status always goes through a server-side api on this site, which checks a public lanyard endpoint and can show a cached status for up to ten minutes if lanyard is unavailable, so your browser does not contact discord or lanyard directly. visitors are not asked to sign in to github or discord or provide credentials.</li>' +
+            '<li><strong>public projects:</strong> the <a href="/projects">project list</a> loads from this site first. if that fails, your browser tries jsDelivr and then the site’s API. opening a project can request its README, license and images from jsDelivr or GitHub. these requests can include your IP address and browser information.</li>' +
+            '<li><strong>Discord status:</strong> this site’s API checks my public status through Lanyard. it can show a cached status for up to ten minutes if Lanyard is unavailable. your browser does not contact Discord or Lanyard for this check.</li>' +
             '</ul></section>' +
             '<section class="legal-section" id="providers"><h2>services involved</h2><div class="legal-provider-list">' +
             '<div class="legal-provider"><p class="legal-provider-name">vercel</p><p>hosts development previews and may keep operational or security logs for those previews. <a href="https://vercel.com/legal/privacy-notice" rel="noopener">vercel privacy</a></p></div>' +
             '<div class="legal-provider"><p class="legal-provider-name">google</p><p>serves some DNS records for this domain. <a href="https://policies.google.com/privacy" rel="noopener">google privacy</a></p></div>' +
             '<div class="legal-provider"><p class="legal-provider-name">cloudflare</p><p>serves the site and its api routes, manages most DNS records, and may process request metadata and keep operational or security logs. <a href="https://www.cloudflare.com/policies/privacy/" rel="noopener">cloudflare privacy</a></p></div>' +
-            '<div class="legal-provider"><p class="legal-provider-name">github, jsdelivr, discord, and lanyard</p><p>provide public project or status information used by parts of the site. github and jsdelivr may receive a request directly from your browser if the cached copy on this site is unavailable; discord and lanyard are only ever contacted by a server-side api on this site, not by your browser directly. their own policies apply when they receive a request.</p></div>' +
+            '<div class="legal-provider"><p class="legal-provider-name">GitHub and jsDelivr</p><p>serve public project files. jsDelivr also delivers site styles, icons and fonts. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a> · <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr privacy</a></p></div>' +
             '</div></section>' +
             '<section class="legal-section" id="cookies"><h2>cookies and choices</h2>' +
             '<p>this site does not set its own cookies and does not run analytics. third-party services such as a proxied cdn may process requests under their own policies. browser cookie controls, extensions, and network blockers can provide additional control.</p>' +
@@ -486,6 +501,7 @@
 
     window.AITJI.PageTemplates = {
         homeDescription,
+        pageMeta,
         home: home,
         about: about,
         projects: projects,

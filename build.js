@@ -351,6 +351,7 @@ const validateSSG = pages => {
     const required = [
         '404.html',
         'aitji.css',
+        'scripts/readme.js',
         ...assets,
         'manifest.webmanifest',
         'opensearch.xml',
@@ -376,7 +377,7 @@ const validateSSG = pages => {
         if (/<main[^>]*id=["']?view["']?[^>]*>\s*<\/main>/i.test(html)) {
             throw new Error(`[ssg] empty prerendered view: ${page.route}`)
         }
-        if (!html.includes(routeURL(page.route))) {
+        if (!html.includes(`<link rel="canonical" href="${routeURL(page.route)}"`)) {
             throw new Error(`[ssg] canonical URL missing: ${page.route}`)
         }
         if (!sitemap.includes(`<loc>${routeURL(page.route)}</loc>`)) {
@@ -405,36 +406,29 @@ const genSSG = async (refresh = false) => {
     const AITJI = loadRuntime()
     const template = AITJI.PageTemplates
     const repos = await loadRepos(AITJI.Data.isRepoList, refresh)
-    const today = new Date().toISOString().slice(0, 10)
 
     const pages = [
         {
             route: '/',
             title: 'aitji',
             description: template.homeDescription,
-            content: template.home(),
-            lastmod: today
+            content: template.home()
         },
         {
             route: '/about',
-            title: 'about',
-            description: "why i built 7TV Anywhere, why i write in lowercase and the tools i use.",
-            content: template.about(),
-            lastmod: today
+            ...template.pageMeta.about,
+            content: template.about()
         },
         {
             route: '/projects',
-            title: 'projects',
-            description: 'try 7TV emotes, watch a Bedrock add-on in action and browse my projects.',
-            content: template.projects(repos),
-            lastmod: today
+            ...template.pageMeta.projects,
+            content: template.projects(repos)
         },
         {
             route: '/privacy',
-            title: 'privacy',
-            description: 'how aitji.xyz handles hosting logs, browser storage, and third-party services.',
+            ...template.pageMeta.privacy,
             content: template.privacy(),
-            lastmod: '2026-10-21'
+            lastmod: '2026-12-31'
         },
         {
             route: '/tos',
@@ -453,7 +447,7 @@ const genSSG = async (refresh = false) => {
             title: repo.name,
             description: repo.description || `project details for ${repo.name}.`,
             content: template.projectDetail(repo),
-            lastmod: String(repo.updated || repo.updated_at || repo.pushed_at || today).slice(0, 10)
+            lastmod: String(repo.updated || repo.updated_at || repo.pushed_at || '').slice(0, 10)
         })
     }
 

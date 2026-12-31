@@ -18,8 +18,7 @@
     }
 
     AITJI.Router.registerView("about", {
-        title: "about",
-        description: "why i built 7TV Anywhere, why i write in lowercase and the tools i use.",
+        ...AITJI.PageTemplates.pageMeta.about,
         render(container) {
             container.innerHTML = AITJI.PageTemplates.about()
             mount(container)

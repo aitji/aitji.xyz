@@ -108,8 +108,7 @@
     }
 
     AITJI.Router.registerView("projects", {
-        title: "projects",
-        description: "try 7TV emotes, watch a Bedrock add-on in action and browse my projects.",
+        ...AITJI.PageTemplates.pageMeta.projects,
         render(container) {
             container.innerHTML = AITJI.PageTemplates.projects()
             const list = container.querySelector("#all")

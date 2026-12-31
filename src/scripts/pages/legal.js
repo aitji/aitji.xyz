@@ -15,6 +15,7 @@
         })
     }
 
-    register("privacy", "privacy", "how aitji.xyz handles hosting logs, browser storage, and third-party services.")
+    const { privacy } = AITJI.PageTemplates.pageMeta
+    register("privacy", privacy.title, privacy.description)
     register("tos", "terms", "small, plain-language terms for using aitji.xyz.")
 })()
