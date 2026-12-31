@@ -12,7 +12,14 @@ export default defineConfig({
             notFoundHandling: '404-page',
             runWorkerFirst: ['/api/*']
         },
-        env: { ASSETS: bindings.assets(), USER_ID: bindings.secret() },
+        env: {
+            ASSETS: bindings.assets(),
+            USER_ID: bindings.secret(),
+            API_LIMIT: bindings.rateLimit({
+                namespace: '714385739',
+                simple: { limit: 30, period: 10 }
+            })
+        },
         observability: {
             enabled: true,
             redactQueryString: true,

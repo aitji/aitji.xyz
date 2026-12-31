@@ -59,8 +59,14 @@ async function repos(request, env) {
 
 export default {
     async fetch(request, env, ctx) {
-        const path = new URL(request.url).pathname.replace(/\/$/, '')
-        if (!path.startsWith('/api/')) return env.ASSETS.fetch(request)
+        const { pathname } = new URL(request.url)
+        if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
+
+        const key = request.headers.get('CF-Connecting-IP') || 'unknown'
+        const { success } = await env.API_LIMIT.limit({ key })
+        if (!success) return json({ error: 'too many requests' }, 429, { 'Retry-After': '10' })
+
+        const path = pathname.replace(/\/$/, '')
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
         if (path === '/api/ping') return json({ pong: true, timestamp: Date.now() })
         if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405)
