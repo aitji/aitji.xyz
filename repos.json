@@ -18,7 +18,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "QoF",
@@ -34,7 +35,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": "v1.7.0"
   },
   {
     "name": "aBit",
@@ -51,7 +53,8 @@
     ],
     "files": {
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "grab-web",
@@ -72,7 +75,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "aCSS",
@@ -89,7 +93,8 @@
     ],
     "files": {
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "CoM",
@@ -105,7 +110,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": "v1.2.0"
   },
   {
     "name": "aitji",
@@ -121,7 +127,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "tpsc-livestream",
@@ -141,7 +148,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "qof.aitji.xyz",
@@ -161,7 +169,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "aitji.xyz",
@@ -181,7 +190,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "brute-force",
@@ -199,7 +209,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "practice",
@@ -217,7 +228,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   },
   {
     "name": "anti-roblox",
@@ -235,7 +247,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": "1.4"
   },
   {
     "name": "7tv-anywhere",
@@ -254,7 +267,8 @@
     ],
     "files": {
       "readme": "README.md"
-    }
+    },
+    "release": "v1.2.1"
   },
   {
     "name": "addon",
@@ -274,7 +288,8 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": "website"
   },
   {
     "name": "tools",
@@ -293,6 +308,7 @@
     "files": {
       "readme": "README.md",
       "license": "LICENSE"
-    }
+    },
+    "release": null
   }
 ]
