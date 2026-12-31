@@ -251,6 +251,7 @@
                 ${languages.map((lang, i) => `<span data-language="${u.escapeHtml(lang)}" ${compact && i ? "hidden" : ""}><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
                 ${repo.stars > 0 ? `<span>★ ${repo.stars} ${repo.stars === 1 ? "star" : "stars"}</span>` : ""}
                 ${updated ? `<span>${u.iconSpan("calendar")}${u.formatDate(String(updated).slice(0, 10))}</span>` : ""}
+                ${!compact && repo.release ? `<a class="release-link" ${linkAttrs(repo.url + "/releases/tag/" + encodeURIComponent(repo.release))}>latest release ${u.escapeHtml(repo.release)} ${u.arrow()}</a>` : ""}
             </div>`
         return { slug, item, title, description, meta, languages }
     }
