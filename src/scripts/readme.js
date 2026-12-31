@@ -9,7 +9,7 @@ const options = {
         "ul", "ol", "li", "pre", "code", "blockquote", "details", "summary",
         "table", "thead", "tbody", "tr", "th", "td"
     ],
-    ALLOWED_ATTR: ["href", "src", "alt", "title", "open"],
+    ALLOWED_ATTR: ["href", "src", "alt", "title", "open", "width", "height"],
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false
 }
@@ -20,8 +20,36 @@ export function readme(text, repo, branch) {
     const blob = github + "/blob/" + branch + "/"
     const cdn = "https://cdn.jsdelivr.net/gh/aitji/" + repo + "@" + branch + "/"
 
+    const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (!node.parentElement?.closest("pre, code") && node.data.includes("\\textsf")) {
+            node.data = node.data.replace(/\${1,2}(?:\{?(?:\\color\{#[\da-f]+\})?\\textsf\{[^{}]*\}\}?)+\${1,2}/gi,
+                formula => Array.from(formula.matchAll(/\\textsf\{([^{}]*)\}/g), part => part[1]).join(""))
+        }
+    }
+
+    const anchors = new Map()
+    for (let heading of doc.querySelectorAll("h1,h2,h3,h4,h5,h6")) {
+        if (heading.tagName === "H1") {
+            const title = document.createElement("h2")
+            title.append(...heading.childNodes)
+            heading.replaceWith(title)
+            heading = title
+        }
+        const key = AITJI.Utils.slugify(heading.textContent)
+        if (key && !anchors.has(key)) {
+            heading.id = "readme-" + key
+            anchors.set("#" + key, "#" + heading.id)
+        }
+    }
+
     for (const link of doc.querySelectorAll("a[href]")) {
         const href = link.getAttribute("href")
+        if (anchors.has(href)) {
+            link.href = anchors.get(href)
+            continue
+        }
         try {
             const url = new URL(href, href.startsWith("#") ? github : blob)
             if (["https:", "http:", "mailto:"].includes(url.protocol)) {
@@ -35,7 +63,11 @@ export function readme(text, repo, branch) {
 
     for (const image of doc.querySelectorAll("img")) {
         const src = image.getAttribute("src")
-        const alt = () => image.replaceWith(image.alt)
+        const alt = () => {
+            const link = image.closest("a")
+            if (link && link.querySelectorAll("img").length > 1) image.remove()
+            else image.replaceWith(link?.title || image.alt)
+        }
         if (!src) { alt(); continue }
         try {
             const url = new URL(src, cdn)
@@ -51,10 +83,5 @@ export function readme(text, repo, branch) {
         alt()
     }
 
-    for (const heading of doc.querySelectorAll("h1")) {
-        const title = document.createElement("h2")
-        title.append(...heading.childNodes)
-        heading.replaceWith(title)
-    }
     return doc
 }
