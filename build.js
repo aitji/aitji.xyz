@@ -162,6 +162,11 @@ const processFile = async (src, out) => {
         return
     }
 
+    if (src === path.join(SRC, 'scripts', 'readme.js')) {
+        await build({ entryPoints: [src], outfile: out, bundle: true, minify: true, format: 'esm' })
+        return
+    }
+
     if (src.endsWith('.js')) {
         await minifyJSFile(src, out)
         return

@@ -19,9 +19,11 @@
   },
   "dependencies": {
     "discord.js": "^14.26.2",
+    "dompurify": "^3.5.3",
     "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0",
     "ignore": "^7.0.5",
+    "marked": "^18.4.5",
     "terser": "^5.46.0"
   },
   "devDependencies": {
