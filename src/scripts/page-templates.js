@@ -2,6 +2,7 @@
     "use strict"
 
     window.AITJI = window.AITJI || {}
+    const { linkAttrs } = AITJI.Utils
 
     const symbols = { css: "{ }", go: "Go", powershell: ">_" }
     const keys = [
@@ -33,7 +34,7 @@
             <div class="key-notes" aria-live="polite">
                 ${keys.map(([id, name, note, url, link], i) => `
                 <p id="key-${id}" ${i ? "hidden" : ""}><strong>${name}</strong> ${note}
-                    <a href="${url}">${link} ${AITJI.Utils.arrow()}</a>
+                    <a ${linkAttrs(url)}>${link} ${AITJI.Utils.arrow()}</a>
                 </p>`).join("")}
             </div>
         </section>`
@@ -41,17 +42,16 @@
     function socialsRow() {
         var u = AITJI.Utils
         return [
-            { href: "mailto:me@aitji.xyz", icon: "email", label: "email", ext: false },
-            { href: "https://github.com/aitji", icon: "github", label: "github", ext: true },
-            { href: "https://www.curseforge.com/members/aitji/projects", icon: "curseforge", label: "curseforge", ext: true },
-            { href: "https://www.youtube.com/@aitji-gamer", icon: "youtube", label: "youtube", ext: true },
-            { href: "/discord", icon: "discord", label: "discord", ext: true },
-            { href: "https://x.com/aitji_", icon: "twitter-x", label: "x", ext: true },
-            { href: "https://reddit.com/u/aitji", icon: "reddit", label: "reddit", ext: true }
+            { href: "mailto:me@aitji.xyz", icon: "email", label: "email" },
+            { href: "https://github.com/aitji", icon: "github", label: "github" },
+            { href: "https://www.curseforge.com/members/aitji/projects", icon: "curseforge", label: "curseforge" },
+            { href: "https://www.youtube.com/@aitji-gamer", icon: "youtube", label: "youtube" },
+            { href: "/discord", icon: "discord", label: "discord" },
+            { href: "https://x.com/aitji_", icon: "twitter-x", label: "x" },
+            { href: "https://reddit.com/u/aitji", icon: "reddit", label: "reddit" }
         ].map(function (it) {
             return (
-                '<a href="' + it.href + '" class="social-btn"' +
-                (it.ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
+                '<a ' + linkAttrs(it.href) + ' class="social-btn">' +
                 u.iconSpan(it.icon) + "<span>" + it.label + "</span></a>"
             )
         }).join("")
@@ -76,7 +76,7 @@
             <strong>${name} ${url ? AITJI.Utils.iconSpan(github ? "github" : "domain") : ""}</strong>
             <span>${role} human</span>`
         return url
-            ? `<a class="friend" href="${url}" target="_blank" rel="noopener noreferrer">${print}</a>`
+            ? `<a class="friend" ${linkAttrs(url)}>${print}</a>`
             : `<div class="friend">${print}</div>`
     }).join("")
 
@@ -130,9 +130,9 @@
                     <h1 id="hello">hey, i'm <span>aitji</span></h1>
                     <p>${homeDescription}</p>
                     <div class="socials-row">
-                        <a class="social-btn" href="https://github.com/aitji" aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
-                        <a class="social-btn" href="https://www.youtube.com/@aitji-gamer" aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
-                        <a class="social-btn" href="/discord" data-external aria-label="discord">${AITJI.Utils.iconSpan("discord")}<span id="hero-discord-slot"></span></a>
+                        <a class="social-btn" ${linkAttrs("https://github.com/aitji")} aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
+                        <a class="social-btn" ${linkAttrs("https://www.youtube.com/@aitji-gamer")} aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
+                        <a class="social-btn" ${linkAttrs("/discord")} aria-label="discord">${AITJI.Utils.iconSpan("discord")}<span id="hero-discord-slot"></span></a>
                         <a class="meet" href="/about">about me ${AITJI.Utils.arrow("right")}</a>
                     </div>
                 </div>
@@ -168,12 +168,12 @@
                 </div>
             </section>
             <nav class="wide places" aria-label="more places to explore">
-                <a href="https://addon.aitji.xyz">
+                <a ${linkAttrs("https://addon.aitji.xyz")}>
                     ${AITJI.Utils.iconSpan("domain")}
                     <span><strong>addon.aitji.xyz</strong>free Bedrock add-ons from my <i>YouTube videos</i></span>
                     ${AITJI.Utils.arrow()}
                 </a>
-                <a href="/discord" data-external>
+                <a ${linkAttrs("/discord")}>
                     ${AITJI.Utils.iconSpan("discord")}
                     <span><strong>aitji.xyz/discord</strong>come hang out in my <i>Discord</i></span>
                     ${AITJI.Utils.arrow()}
@@ -200,18 +200,18 @@
                 <section class="bio">
                     <h2>how i ended up here</h2>
                     <p>i kept typing <code>:classic:</code> outside Twitch and then having to imagine the emote in my head. so i made <a href="/projects/7tv-anywhere">7TV Anywhere</a>, <i>now i find out how many different ways a website can make a text box</i></p>
-                    <p>in Minecraft, i just wanted to see where i was going without putting a torch down every few blocks. that's one of the many modules in <a href="/projects/qof">Quality of Feature</a>. you can also find my other Bedrock add-ons at <a href="https://addon.aitji.xyz">addon.aitji.xyz</a>.</p>
+                    <p>in Minecraft, i just wanted to see where i was going without putting a torch down every few blocks. that's one of the many modules in <a href="/projects/qof">Quality of Feature</a>. you can also find my other Bedrock add-ons at <a ${linkAttrs("https://addon.aitji.xyz")}>addon.aitji.xyz</a>.</p>
                     <details id="questions" open>
                         <summary>why all the lowercase?</summary>
                         <p>honestly, it reads calmer. starting every sentence with a capital letter felt like shouting for no reason. GitHub still gets its capitals. so does <code>pushState</code>, because JavaScript would complain :(</p>
                     </details>
                     <details>
                         <summary>did you really write your own router?</summary>
-                        <p>yeah. this used to be one long html file. i wanted separate pages, and i figured i could swap out one div myself. if you clicked here from home, you just used <a href="https://github.com/aitji/aitji.xyz/blob/main/src/scripts/router.js">the router</a>.</p>
+                        <p>yeah. this used to be one long html file. i wanted separate pages, and i figured i could swap out one div myself. if you clicked here from home, you just used <a ${linkAttrs("https://github.com/aitji/aitji.xyz/blob/main/src/scripts/router.js")}>the router</a>.</p>
                     </details>
                     <details>
                         <summary>what's the cat reading?</summary>
-                        <p>meow meow meow meow meow. <a href="https://www.meowlibrary.com">THE MEOW LIBRARY</a></p>
+                        <p>meow meow meow meow meow. <a ${linkAttrs("https://www.meowlibrary.com")}>THE MEOW LIBRARY</a></p>
                     </details>
                 </section>
                 <aside>
@@ -415,9 +415,9 @@
                         ${repo.files?.license && !repo.files.readme ? "" : summary}
                         ${item ? `<p>${item.detail}</p>` : ""}
                         <div class="cta-row">
-                            ${site ? `<a class="btn btn-accent" href="${u.escapeHtml(site)}" data-external>${item?.action || "visit site"} ${u.arrow("external")}</a>` : ""}
+                            ${site ? `<a class="btn btn-accent" ${linkAttrs(site)}>${item?.action || "visit site"} ${u.arrow("external")}</a>` : ""}
                             ${["7tv-anywhere", "qof"].includes(slug) ? `<a class="btn" href="/projects#${item.art}-demo">${slug === "qof" ? "watch it" : "try it"}</a>` : ""}
-                            <a class="btn" href="${u.escapeHtml(repo.url)}">${u.iconSpan("github")}view on github</a>
+                            <a class="btn" ${linkAttrs(repo.url)}>${u.iconSpan("github")}view on github</a>
                         </div>
                     </div>
                 </article>
@@ -463,10 +463,10 @@
             '<li><strong>Discord status:</strong> this site’s API checks my public status through Lanyard. it can show a cached status for up to ten minutes if Lanyard is unavailable. your browser does not contact Discord or Lanyard for this check.</li>' +
             '</ul></section>' +
             '<section class="legal-section" id="providers"><h2>services involved</h2><div class="legal-provider-list">' +
-            '<div class="legal-provider"><p class="legal-provider-name">vercel</p><p>hosts development previews and may keep operational or security logs for those previews. <a href="https://vercel.com/legal/privacy-notice" rel="noopener">vercel privacy</a></p></div>' +
-            '<div class="legal-provider"><p class="legal-provider-name">google</p><p>serves some DNS records for this domain. <a href="https://policies.google.com/privacy" rel="noopener">google privacy</a></p></div>' +
-            '<div class="legal-provider"><p class="legal-provider-name">cloudflare</p><p>serves the site and its api routes, manages most DNS records, and may process request metadata and keep operational or security logs. <a href="https://www.cloudflare.com/policies/privacy/" rel="noopener">cloudflare privacy</a></p></div>' +
-            '<div class="legal-provider"><p class="legal-provider-name">GitHub and jsDelivr</p><p>serve public project files. jsDelivr also delivers site styles, icons and fonts. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a> · <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr privacy</a></p></div>' +
+            `<div class="legal-provider"><p class="legal-provider-name">vercel</p><p>hosts development previews and may keep operational or security logs for those previews. <a ${linkAttrs("https://vercel.com/legal/privacy-notice")}>vercel privacy</a></p></div>` +
+            `<div class="legal-provider"><p class="legal-provider-name">google</p><p>serves some DNS records for this domain. <a ${linkAttrs("https://policies.google.com/privacy")}>google privacy</a></p></div>` +
+            `<div class="legal-provider"><p class="legal-provider-name">cloudflare</p><p>serves the site and its api routes, manages most DNS records, and may process request metadata and keep operational or security logs. <a ${linkAttrs("https://www.cloudflare.com/policies/privacy/")}>cloudflare privacy</a></p></div>` +
+            `<div class="legal-provider"><p class="legal-provider-name">GitHub and jsDelivr</p><p>serve public project files. jsDelivr also delivers site styles, icons and fonts. <a ${linkAttrs("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement")}>GitHub privacy</a> · <a ${linkAttrs("https://www.jsdelivr.com/terms/privacy-policy")}>jsDelivr privacy</a></p></div>` +
             '</div></section>' +
             '<section class="legal-section" id="cookies"><h2>cookies and choices</h2>' +
             '<p>this site does not set its own cookies and does not run analytics. third-party services such as a proxied cdn may process requests under their own policies. browser cookie controls, extensions, and network blockers can provide additional control.</p>' +

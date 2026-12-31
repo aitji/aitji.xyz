@@ -30,6 +30,18 @@
             .replace(/'/g, "&#39;")
     }
 
+    function isOutbound(href) {
+        const site = "https://aitji.xyz"
+        const url = new URL(href, site)
+        if (!["http:", "https:"].includes(url.protocol)) return false
+        return url.origin !== site || /^\/(?:discord|gg|dis|dsc)(?:\/|$)|^\/get\/[^/]/i.test(url.pathname)
+    }
+
+    function linkAttrs(href) {
+        const target = isOutbound(href) ? ' target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"' : ""
+        return 'href="' + escapeHtml(href) + '"' + target
+    }
+
     function slugify(str) {
         return String(str)
             .toLowerCase()
@@ -145,6 +157,8 @@
     window.AITJI.Data = { fetchRepos, isRepoList }
     window.AITJI.Utils = {
         LANG_COLOR: LANG_COLOR,
+        isOutbound,
+        linkAttrs,
         escapeHtml: escapeHtml,
         slugify: slugify,
         formatDate: formatDate,

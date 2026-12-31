@@ -59,7 +59,7 @@
                 if (signal.aborted) return
                 panel.innerHTML = `<p role="status">couldn't load this file.
                     <button type="button">try again</button> or
-                    <a href="https://github.com/aitji/${repo}/blob/${branch}/${name}">open on GitHub</a>.</p>`
+                    <a ${AITJI.Utils.linkAttrs(`https://github.com/aitji/${repo}/blob/${branch}/${name}`)}>open on GitHub</a>.</p>`
                 panel.querySelector("button").onclick = () => load(tab, panel)
             } finally {
                 panel.removeAttribute("aria-busy")
@@ -103,7 +103,7 @@
         try { repos = await AITJI.Data.fetchRepos() }
         catch (e) {
             if (loading.isConnected) loading.querySelector('[role="status"]').outerHTML =
-                `<p role="alert">couldn't load this project. <a href="https://github.com/aitji">visit GitHub</a></p>`
+                `<p role="alert">couldn't load this project. <a ${AITJI.Utils.linkAttrs("https://github.com/aitji")}>visit GitHub</a></p>`
             return
         }
 

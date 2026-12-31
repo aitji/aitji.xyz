@@ -121,7 +121,7 @@
                 list.innerHTML = AITJI.PageTemplates.projectList(repos)
                 mountFilters(list)
             }, () => {
-                list.innerHTML = `<p role="alert">couldn't load projects. <a href="https://github.com/aitji">see them on GitHub</a></p>`
+                list.innerHTML = `<p role="alert">couldn't load projects. <a ${AITJI.Utils.linkAttrs("https://github.com/aitji")}>see them on GitHub</a></p>`
             })
             return { cleanup: mountDemo(container) }
         },
