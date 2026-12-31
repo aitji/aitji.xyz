@@ -223,7 +223,7 @@
 
     const repoLanguages = repo => repo.languages?.length ? repo.languages : (repo.language ? [repo.language] : [])
 
-    const projectInfo = repo => {
+    const projectInfo = (repo, compact = false) => {
         const u = AITJI.Utils
         const slug = u.slugify(repo.name)
         const item = picks.find(pick => pick.slug === slug)
@@ -231,9 +231,11 @@
         const description = item?.description || summaries[slug] || repo.description
         const updated = repo.updated || repo.updated_at || repo.pushed_at
         const languages = repoLanguages(repo)
+        const visible = compact ? languages.slice(0, 1) : languages
         const meta = `
             <div class="post-card-top">
-                ${languages.map(lang => `<span><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
+                ${repo.archived ? '<span class="archive-tag">archived</span>' : ""}
+                ${visible.map(lang => `<span><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
                 ${repo.stars > 0 ? `<span>★ ${repo.stars} ${repo.stars === 1 ? "star" : "stars"}</span>` : ""}
                 ${updated ? `<span>${u.iconSpan("calendar")}${u.formatDate(String(updated).slice(0, 10))}</span>` : ""}
             </div>`
@@ -242,15 +244,15 @@
 
     const projectCardHTML = repo => {
         const u = AITJI.Utils
-        const { slug, item, title, description, meta, languages } = projectInfo(repo)
+        const { slug, item, title, description, meta, languages } = projectInfo(repo, true)
         return `
             <a href="/projects/${slug}" class="post-card${item ? " featured" : ""}" data-lang="${u.escapeHtml(languages.join(","))}">
-                ${item ? cover(item) : ""}
                 <div class="project-copy">
                     <h2>${u.escapeHtml(title)} ${u.iconSpan("arrow-left")}</h2>
                     ${description ? `<p>${u.escapeHtml(description)}</p>` : ""}
+                    ${meta}
                 </div>
-                ${meta}
+                ${item ? cover(item) : ""}
             </a>`
     }
 
