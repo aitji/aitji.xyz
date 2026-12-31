@@ -5,11 +5,11 @@ const options = {
     RETURN_DOM_FRAGMENT: true,
     ALLOWED_TAGS: [
         "p", "div", "span", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6",
-        "a", "picture", "img", "strong", "b", "em", "i", "s", "del", "sup", "sub", "kbd",
+        "a", "picture", "source", "img", "strong", "b", "em", "i", "s", "del", "sup", "sub", "kbd",
         "ul", "ol", "li", "pre", "code", "blockquote", "details", "summary",
         "table", "thead", "tbody", "tr", "th", "td"
     ],
-    ALLOWED_ATTR: ["href", "src", "alt", "title", "open", "width", "height", "align"],
+    ALLOWED_ATTR: ["href", "src", "srcset", "media", "alt", "title", "open", "width", "height", "align"],
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false
 }
@@ -31,17 +31,59 @@ function formatAlerts(doc) {
     }
 }
 
+function repositoryImage(url) {
+    return url.href.startsWith("https://cdn.jsdelivr.net/gh/aitji/") ||
+        url.href.startsWith("https://raw.githubusercontent.com/aitji/")
+}
+
+function storeCount(url) {
+    return url.origin === "https://img.shields.io" &&
+        /^\/(amo|chrome-web-store)\/users\/[\w.-]+$/.test(url.pathname)
+}
+
+function preparePictures(doc, cdn) {
+    const scheme = getComputedStyle(document.documentElement).colorScheme
+    for (const el of doc.querySelectorAll("[srcset]:not(source)")) el.removeAttribute("srcset")
+    for (const source of doc.querySelectorAll("source")) {
+        const src = source.getAttribute("srcset")?.trim()
+        const media = source.getAttribute("media")?.match(/^\(prefers-color-scheme:\s*(dark|light)\)$/i)
+        source.removeAttribute("src")
+        if (source.parentElement?.tagName === "PICTURE" && src && !/[\s,]/.test(src) && media) {
+            try {
+                const url = new URL(src, cdn)
+                if (repositoryImage(url)) {
+                    source.srcset = url.href
+                    if (scheme === "dark" || scheme === "light") {
+                        source.media = scheme === media[1].toLowerCase() ? "all" : "not all"
+                    }
+                    continue
+                }
+            } catch { }
+        }
+        source.remove()
+    }
+
+    for (const picture of doc.querySelectorAll("picture")) {
+        if (!picture.querySelector("img + img")) continue
+        const group = document.createElement("span")
+        group.className = "readme-art"
+        group.append(...picture.querySelectorAll("img"))
+        picture.replaceWith(group)
+    }
+}
+
 function loadImage(image, url, alt) {
     image.loading = "lazy"
     image.decoding = "async"
     image.referrerPolicy = "no-referrer"
     image.classList.add("skeleton-line")
-    if (/\.svg$/i.test(url.pathname)) image.classList.add("readme-badge")
+    if (/\.svg$/i.test(url.pathname) || storeCount(url)) image.classList.add("readme-badge")
     image.onload = () => image.classList.remove("skeleton-line")
     image.onerror = () => {
-        const file = url.href.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
+        const file = (image.currentSrc || url.href).match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
         if (!file) return alt()
         const [, name, ref, path] = file
+        image.closest("picture")?.querySelectorAll("source").forEach(source => source.remove())
         image.onerror = alt
         image.src = `https://raw.githubusercontent.com/aitji/${name}/${ref || "HEAD"}/${path}`
     }
@@ -59,12 +101,7 @@ export function readme(text, repo, branch) {
         if (el.matches('div[align="center" i], p[align="center" i]')) el.classList.add("readme-center")
         el.removeAttribute("align")
     }
-    for (const picture of doc.querySelectorAll("picture")) {
-        const group = document.createElement("span")
-        if (picture.querySelector("img + img")) group.className = "readme-art"
-        group.append(...picture.childNodes)
-        picture.replaceWith(group)
-    }
+    preparePictures(doc, cdn)
 
     const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {
@@ -121,8 +158,8 @@ export function readme(text, repo, branch) {
         if (!src) { alt(); continue }
         try {
             const url = new URL(src, cdn)
-            if (url.href.startsWith("https://cdn.jsdelivr.net/gh/aitji/") ||
-                url.href.startsWith("https://raw.githubusercontent.com/aitji/")) {
+            if (repositoryImage(url) || storeCount(url)) {
+                if (storeCount(url)) image.closest("p")?.classList.add("readme-store-links")
                 loadImage(image, url, alt)
                 continue
             }
