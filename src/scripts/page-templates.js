@@ -358,6 +358,26 @@
         )
     }
 
+    function projectFiles(repo, summary) {
+        const { readme, license } = repo.files || {}
+        if (!readme && !license) return ""
+        const tabs = readme ? [["readme", readme]] : [["description", "description"]]
+        if (license) tabs.push(["license", license])
+        const escape = AITJI.Utils.escapeHtml
+        return `
+            <section class="project-files" data-repo="${escape(repo.name)}" data-branch="${escape(repo.branch)}" aria-label="project files">
+                <div role="tablist" aria-label="project files" hidden>
+                    ${tabs.map(([type, name], i) => `
+                        <button type="button" role="tab" id="tab-${type}" aria-controls="file-${type}"
+                            aria-selected="${!i}" tabindex="${i ? -1 : 0}">${escape(name)}</button>`).join("")}
+                </div>
+                ${tabs.map(([type], i) => `
+                    <div role="tabpanel" id="file-${type}" aria-labelledby="tab-${type}" tabindex="0" ${i ? "hidden" : ""}>
+                        ${type === "description" ? summary : ""}
+                    </div>`).join("")}
+            </section>`
+    }
+
     function projectDetail(repo) {
         if (!repo) return projectNotFound()
         const u = AITJI.Utils
@@ -368,6 +388,7 @@
             slug === "songs-thatako-net" || slug === "songs-tp-aitji-xyz" ? "https://songs.tp.aitji.xyz" :
             item?.url || (!retired && /^https:\/\//i.test(repo.homepage) ? repo.homepage : "")
         const more = picks.filter(pick => pick !== item)
+        const summary = `<p>${u.escapeHtml(description || "you can find the source on GitHub.")}</p>`
         return `
             <div class="post-page wide">
                 <a href="/projects" class="back-link">${u.iconSpan("arrow-left")} back to projects</a>
@@ -378,7 +399,7 @@
                     </header>
                     ${item ? cover(item, true) : ""}
                     <div class="project-body">
-                        <p>${u.escapeHtml(description || "you can find the source on GitHub.")}</p>
+                        ${repo.files?.license && !repo.files.readme ? "" : summary}
                         ${item ? `<p>${item.detail}</p>` : ""}
                         <div class="cta-row">
                             ${site ? `<a class="btn btn-accent" href="${u.escapeHtml(site)}" data-external>${item?.action || "visit site"} ${u.iconSpan("external-link")}</a>` : ""}
@@ -387,6 +408,7 @@
                         </div>
                     </div>
                 </article>
+                ${projectFiles(repo, summary)}
                 <section class="related">
                     <h2>more stuff i've made</h2>
                     <div>
