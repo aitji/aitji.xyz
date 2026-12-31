@@ -111,6 +111,9 @@ const runTerminal = async (sub) => {
   if (near) {
     const link = make("a", "", `${near.name}.aitji.xyz`);
     link.href = `https://${near.name}.aitji.xyz`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.referrerPolicy = "no-referrer";
     nearNode.append(link, make("span", "dim", `  ${near.score} edit${near.score > 1 ? "s" : ""} away`));
   } else nearNode.textContent = "nothing close. just you and this cat";
   const rows = [

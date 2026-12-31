@@ -10,6 +10,7 @@
     <meta name="description" content="Browser extensions by aitji.">
     <meta name="author" content="aitji">
     <meta name="robots" content="noindex, follow">
+    <meta name="referrer" content="no-referrer">
 
     <link rel="canonical" href="https://aitji.xyz/get">
 
@@ -275,6 +276,9 @@
 
                 a.className = "get-item"
                 a.href = `/get/${encodeURIComponent(id)}`
+                a.target = "_blank"
+                a.rel = "noopener noreferrer"
+                a.referrerPolicy = "no-referrer"
 
                 name.className = "get-item-name"
                 name.textContent = ext.name
