@@ -44,8 +44,9 @@ async function fetchRepos(): Promise<void> {
     if (data.length < 100) break
   }
 
+  const retired = new Set(["thatako.net", "id.thatako.net", "api.thatako.net", "status.thatako.net"])
   const clean: CleanRepo[] = repos
-    .filter(r => !r.fork && !r.private)
+    .filter(r => !r.fork && !r.private && !retired.has(r.name))
     .map((r) => ({
       name: r.name,
       description: r.description ?? "",
