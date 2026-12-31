@@ -49,20 +49,6 @@
     "languages": []
   },
   {
-    "name": "thatako.net",
-    "description": "โครงสร้างพื้นฐานสำหรับโรงเรียนท่าตะโกพิทยาคม - ตัวย่อ URL, รหัส QR-CODE, โดเมนย่อย, API สาธารณะ และอื่น ๆ อีกมากมายที่จะตามมา สำหรับนักเรียนและคุณครู",
-    "url": "https://github.com/aitji/thatako.net",
-    "homepage": "https://thatako.net",
-    "language": "JavaScript",
-    "stars": 1,
-    "updated": "2026-11-12T09:47:43Z",
-    "languages": [
-      "JavaScript",
-      "HTML",
-      "CSS"
-    ]
-  },
-  {
     "name": "aitji",
     "description": "my github profiles",
     "url": "https://github.com/aitji/aitji",
@@ -111,10 +97,10 @@
     "languages": []
   },
   {
-    "name": "songs.thatako.net",
+    "name": "songs.tp.aitji.xyz",
     "description": "morning song request. pr @ thatakophitthayakhom",
-    "url": "https://github.com/aitji/songs.thatako.net",
-    "homepage": "https://songs.thatako.net",
+    "url": "https://github.com/aitji/songs.tp.aitji.xyz",
+    "homepage": "https://songs.tp.aitji.xyz",
     "language": "JavaScript",
     "stars": 0,
     "updated": "2026-11-06T03:29:49Z",
@@ -176,18 +162,6 @@
     ]
   },
   {
-    "name": "id.thatako.net",
-    "description": "grab free domain [name].id.thatako.net",
-    "url": "https://github.com/aitji/id.thatako.net",
-    "homepage": "",
-    "language": "JavaScript",
-    "stars": 1,
-    "updated": "2026-10-24T01:34:19Z",
-    "languages": [
-      "JavaScript"
-    ]
-  },
-  {
     "name": "7tv-anywhere",
     "description": "Bring 7TV emotes to [text fields] and [rendered text] on any website*",
     "url": "https://github.com/aitji/7tv-anywhere",
@@ -226,32 +200,6 @@
     "languages": [
       "JavaScript",
       "Python"
-    ]
-  },
-  {
-    "name": "api.thatako.net",
-    "description": "",
-    "url": "https://github.com/aitji/api.thatako.net",
-    "homepage": "",
-    "language": "JavaScript",
-    "stars": 0,
-    "updated": "2026-03-16T16:04:23Z",
-    "languages": [
-      "JavaScript"
-    ]
-  },
-  {
-    "name": "status.thatako.net",
-    "description": "status of thatako.net",
-    "url": "https://github.com/aitji/status.thatako.net",
-    "homepage": "https://status.thatako.net",
-    "language": "JavaScript",
-    "stars": 0,
-    "updated": "2026-03-06T16:28:04Z",
-    "languages": [
-      "JavaScript",
-      "CSS",
-      "HTML"
     ]
   }
 ]

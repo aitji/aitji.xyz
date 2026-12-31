@@ -214,8 +214,8 @@
         "aitji-xyz": "the site you're on. a tiny router, static pages and a suspiciously well-read cat.",
         "abit": "the shared styles and table of contents scripts behind my sites.",
         "addon": "browse my collection of Minecraft Bedrock add-ons.",
-        "songs-thatako-net": "request a morning song from your device and follow the queue as it changes.",
-        "thatako-net": "shorten a link and make a QR code in a Thai interface.",
+        "songs-tp-aitji-xyz": "request a morning song from your device and follow the queue as it changes.",
+        "thatako-net": "archived URL shortener and QR code generator.",
         "qof-aitji-xyz": "explore the features and settings in Quality of Feature.",
         "grab-web": "a small web interface for yt-dlp on Termux.",
         "aitji": "my GitHub profile and the icons that go with it."
@@ -345,8 +345,11 @@
         if (!repo) return projectNotFound()
         const u = AITJI.Utils
         const { slug, item, title, description, meta } = projectInfo(repo)
+        // Cached project feeds may still contain the previous homepages.
+        const retired = /^https:\/\/(?:[\w-]+\.)*thatako\.net\.?(?:[/:?#]|$)/i.test(repo.homepage)
         const site = slug === "addon" ? "https://addon.aitji.xyz" :
-            item?.url || (/^https:\/\//i.test(repo.homepage) ? repo.homepage : "")
+            slug === "songs-thatako-net" || slug === "songs-tp-aitji-xyz" ? "https://songs.tp.aitji.xyz" :
+            item?.url || (!retired && /^https:\/\//i.test(repo.homepage) ? repo.homepage : "")
         const more = picks.filter(pick => pick !== item)
         return `
             <div class="post-page wide">
