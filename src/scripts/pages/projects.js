@@ -52,7 +52,7 @@
         return () => reduced.removeEventListener("change", onChange)
     }
 
-    function mount(container) {
+    function mountFilters(container) {
         const search = container.querySelector("#repo-search")
         const count = container.querySelector("#repo-count")
         const filters = container.querySelector("#lang-filters")
@@ -105,26 +105,26 @@
             search.focus()
         }
         update()
-        return { cleanup: mountDemo(container) }
     }
 
     AITJI.Router.registerView("projects", {
         title: "projects",
         description: "try 7TV emotes, watch a Bedrock add-on in action and browse my projects.",
-        async render(container) {
-            container.innerHTML = '<div class="projects-page wide"><h1 class="page-title">projects</h1><p>loading projects...</p></div>'
-            const loading = container.querySelector(".projects-page")
-            let repos
-            try {
-                repos = await AITJI.Data.fetchRepos()
-            } catch {
-                loading.innerHTML = '<h1 class="page-title">projects</h1><p>couldn\'t load projects. <a href="https://github.com/aitji">see them on GitHub</a></p>'
-                return
-            }
-            if (!loading.isConnected) return
-            container.innerHTML = AITJI.PageTemplates.projects(repos)
-            return mount(container)
+        render(container) {
+            container.innerHTML = AITJI.PageTemplates.projects()
+            const list = container.querySelector("#all")
+            AITJI.Data.fetchRepos().then(repos => {
+                if (!list.isConnected) return
+                list.innerHTML = AITJI.PageTemplates.projectList(repos)
+                mountFilters(list)
+            }, () => {
+                list.innerHTML = `<p role="alert">couldn't load projects. <a href="https://github.com/aitji">see them on GitHub</a></p>`
+            })
+            return { cleanup: mountDemo(container) }
         },
-        mount
+        mount(container) {
+            mountFilters(container)
+            return { cleanup: mountDemo(container) }
+        }
     })
 })()

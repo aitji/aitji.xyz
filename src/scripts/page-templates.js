@@ -300,6 +300,13 @@
             </section>
         </div>`
 
+    const skeleton = () => `
+        <div class="project-skeleton" aria-hidden="true">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+        </div>`
+
     function projects(repos) {
         return `
             <div class="projects-page wide">
@@ -309,7 +316,19 @@
                     <a href="#all">all projects ${AITJI.Utils.iconSpan("arrow-left")}</a>
                 </header>
                 ${demos()}
-                <div class="project-heading" id="all">
+                <div id="all">${projectList(repos)}</div>
+            </div>`
+    }
+
+    function projectList(repos) {
+        if (!repos) return `
+            <div aria-label="loading projects" role="status" aria-busy="true">
+                <div class="project-heading"><h2>all projects</h2></div>
+                <div class="skeleton-line pending-filters" aria-hidden="true"></div>
+                ${skeleton().repeat(4)}
+            </div>`
+        return `
+                <div class="project-heading">
                     <h2>all projects</h2>
                     <input type="search" id="repo-search" aria-label="search projects" placeholder="search projects..." autocomplete="off" />
                 </div>
@@ -318,19 +337,15 @@
                 </div>
                 <p class="post-count" id="repo-count" role="status">${repos.length} projects</p>
                 <div id="projects-list">${repos.map(projectCardHTML).join("")}</div>
-                <button type="button" class="btn" id="reset-search" hidden>clear filters</button>
-            </div>`
+                <button type="button" class="btn" id="reset-search" hidden>clear filters</button>`
     }
 
     function projectLoading() {
-        return (
-            '<div class="post-page container detail-loading">' +
-            '<a href="/projects" class="back-link">' + AITJI.Utils.iconSpan("arrow-left") + "<span>back to projects</span></a>" +
-            '<div class="skeleton-title" style="height:2rem;width:50%;margin-bottom:1rem"></div>' +
-            '<div class="skeleton-desc" style="height:4rem;width:100%;margin-bottom:1.5rem"></div>' +
-            '<div class="skeleton-lang" style="height:1.5rem;width:8rem"></div>' +
-            "</div>"
-        )
+        return `
+            <div class="post-page wide detail-loading">
+                <a href="/projects" class="back-link">${AITJI.Utils.iconSpan("arrow-left")} back to projects</a>
+                <div role="status" aria-label="loading project" aria-busy="true">${skeleton()}</div>
+            </div>`
     }
 
     function projectNotFound() {
@@ -452,6 +467,8 @@
         home: home,
         about: about,
         projects: projects,
+        projectList,
+        skeleton,
         projectLoading: projectLoading,
         projectNotFound: projectNotFound,
         projectDetail: projectDetail,
