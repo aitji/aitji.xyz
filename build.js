@@ -253,13 +253,13 @@ const fetchJSON = async (url, timeout = 8000) => {
 }
 
 let repoCache = null
-const loadRepos = async (refresh = false) => {
+const loadRepos = async (isRepoList, refresh = false) => {
     if (repoCache && !refresh) return repoCache
 
     let snapshot = []
     try {
         const data = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'repos.json'), 'utf8'))
-        if (Array.isArray(data)) snapshot = data
+        if (isRepoList(data)) snapshot = data
     } catch (error) { console.warn('[ssg] missing project snapshot:', error.message) }
 
     const source = process.env.AITJI_OFFLINE === '1' ? [] : [
@@ -271,18 +271,21 @@ const loadRepos = async (refresh = false) => {
     for (const src of source) {
         try {
             const data = await fetchJSON(src)
-            if (Array.isArray(data)) {
-                const languages = new Map(snapshot.map(repo => [repo.name, repo.languages]))
-                for (const repo of data) repo.languages ??= languages.get(repo.name)
-                repoCache = sortRepos(data)
-                console.log(`[ssg] loaded ${repoCache.length} projects from ${src}`)
-                return repoCache
+            if (!isRepoList(data)) throw new Error('invalid or outdated project feed')
+            const saved = new Map(snapshot.map(repo => [repo.name, repo]))
+            for (const repo of data) {
+                repo.languages ??= saved.get(repo.name)?.languages
+                repo.files ??= saved.get(repo.name)?.files
             }
+            repoCache = sortRepos(data)
+            console.log(`[ssg] loaded ${repoCache.length} projects from ${src}`)
+            return repoCache
         } catch (error) {
             if (!WATCH) console.warn(`[ssg] project source failed: ${src} (${error.message})`)
         }
     }
 
+    if (!snapshot.length) throw new Error('[ssg] no usable project feed')
     repoCache = sortRepos(snapshot)
     console.warn(`[ssg] using local project snapshot (${repoCache.length} projects)`)
     return repoCache
@@ -395,7 +398,7 @@ const sitemapXML = (pages) => {
 const genSSG = async (refresh = false) => {
     const AITJI = loadRuntime()
     const template = AITJI.PageTemplates
-    const repos = await loadRepos(refresh)
+    const repos = await loadRepos(AITJI.Data.isRepoList, refresh)
     const today = new Date().toISOString().slice(0, 10)
 
     const pages = [

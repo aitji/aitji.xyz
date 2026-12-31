@@ -71,15 +71,21 @@
 
     var REPO_TTL = 5 * 60 * 1000
     var reposPromise = null
+    function isRepoList(data) {
+        return Array.isArray(data) && data.length > 0 && data.every(repo =>
+            repo?.branch && typeof repo.archived === "boolean" &&
+            /^[\w.-]+$/.test(repo.name) && repo.url === "https://github.com/aitji/" + repo.name)
+    }
+
     function fetchRepos() {
         if (reposPromise) return reposPromise
 
         reposPromise = (async function () {
             try {
-                var cached = sessionStorage.getItem("aitji:repos:v2")
+                var cached = sessionStorage.getItem("aitji:repos:v3")
                 if (cached) {
                     var parsed = JSON.parse(cached)
-                    if (Date.now() - parsed.t < REPO_TTL) return parsed.data
+                    if (Date.now() - parsed.t < REPO_TTL && isRepoList(parsed.data)) return parsed.data
                 }
             } catch { }
 
@@ -92,8 +98,10 @@
 
             for (var i = 0; i < sources.length && !data; i++) {
                 try {
-                    var response = await fetch(sources[i])
-                    if (response.ok) data = await response.json()
+                    var response = await fetch(sources[i], { signal: AbortSignal.timeout(5000) })
+                    if (!response.ok) continue
+                    var list = await response.json()
+                    if (isRepoList(list)) data = list
                 } catch { }
             }
             if (!data) throw new Error("fetch failed -.-;;")
@@ -107,7 +115,7 @@
             })
 
             try {
-                sessionStorage.setItem("aitji:repos:v2",
+                sessionStorage.setItem("aitji:repos:v3",
                     JSON.stringify({
                         t: Date.now(),
                         data: data
@@ -115,12 +123,12 @@
                 )
             } catch { }
             return data
-        })()
+        })().finally(() => { reposPromise = null })
 
         return reposPromise
     }
 
-    window.AITJI.Data = { fetchRepos: fetchRepos }
+    window.AITJI.Data = { fetchRepos, isRepoList }
     window.AITJI.Utils = {
         LANG_COLOR: LANG_COLOR,
         escapeHtml: escapeHtml,

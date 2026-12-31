@@ -15,6 +15,8 @@ interface GithubRepo {
   language: string | null
   stargazers_count: number
   updated_at: string
+  default_branch: string
+  archived: boolean
   fork: boolean
   private: boolean
 }
@@ -26,6 +28,9 @@ interface CleanRepo {
   homepage: string
   language: string
   languages?: string[]
+  branch: string
+  archived: boolean
+  files?: { readme?: string, license?: string }
   stars: number
   updated: string
 }
@@ -53,18 +58,32 @@ async function fetchRepos(): Promise<void> {
       url: r.html_url,
       homepage: r.homepage ?? "",
       language: r.language ?? "",
+      branch: r.default_branch,
+      archived: r.archived,
       stars: r.stargazers_count,
       updated: r.updated_at
     }))
 
   for (const repo of clean) {
+    const api = `https://api.github.com/repos/${username}/${encodeURIComponent(repo.name)}`
     try {
-      const url = `https://api.github.com/repos/${username}/${encodeURIComponent(repo.name)}/languages`
-      const res = await fetch(url, { headers, signal: AbortSignal.timeout(8000) })
+      const res = await fetch(api + "/languages", { headers, signal: AbortSignal.timeout(8000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       repo.languages = Object.keys(await res.json())
     } catch (error) {
       console.warn(`Could not load languages for ${repo.name}`, error)
+    }
+    try {
+      const res = await fetch(api + "/contents", { headers, signal: AbortSignal.timeout(8000) })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const entries: { type: string, name: string }[] = await res.json()
+      const names = entries.filter(entry => entry.type === "file").map(entry => entry.name)
+      repo.files = {
+        readme: names.find(name => /^readme(?:\.md|\.markdown|\.txt)?$/i.test(name)),
+        license: names.find(name => /^licen[cs]e(?:\.md|\.txt)?$/i.test(name))
+      }
+    } catch (error) {
+      console.warn(`Could not load files for ${repo.name}`, error)
     }
   }
 

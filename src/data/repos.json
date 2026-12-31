@@ -1,15 +1,57 @@
 [
   {
+    "name": "songs.tp.aitji.xyz",
+    "description": "morning song request. pr @ thatakophitthayakhom",
+    "url": "https://github.com/aitji/songs.tp.aitji.xyz",
+    "homepage": "https://songs.tp.aitji.xyz",
+    "language": "JavaScript",
+    "branch": "main",
+    "archived": false,
+    "stars": 0,
+    "updated": "2026-12-31T02:58:10Z",
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "CSS",
+      "HTML"
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
+  },
+  {
+    "name": "QoF",
+    "description": "A Minecraft Bedrock achievement friendly addon that adds small vanilla-friendly features.",
+    "url": "https://github.com/aitji/QoF",
+    "homepage": "https://qof.aitji.xyz",
+    "language": "",
+    "branch": "sources",
+    "archived": false,
+    "stars": 8,
+    "updated": "2026-12-28T07:51:38Z",
+    "languages": [],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
+  },
+  {
     "name": "aBit",
     "description": "aitji's dye&trick bundle",
     "url": "https://github.com/aitji/aBit",
     "homepage": "https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/dye/global.css",
     "language": "CSS",
+    "branch": "bundle",
+    "archived": false,
     "stars": 0,
     "updated": "2026-12-06T17:44:38Z",
     "languages": [
       "CSS"
-    ]
+    ],
+    "files": {
+      "license": "LICENSE"
+    }
   },
   {
     "name": "grab-web",
@@ -17,6 +59,8 @@
     "url": "https://github.com/aitji/grab-web",
     "homepage": "http://100.93.250.33:8787",
     "language": "Go",
+    "branch": "@go",
+    "archived": false,
     "stars": 0,
     "updated": "2026-12-06T14:30:05Z",
     "languages": [
@@ -24,7 +68,11 @@
       "JavaScript",
       "HTML",
       "CSS"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "aCSS",
@@ -32,11 +80,16 @@
     "url": "https://github.com/aitji/aCSS",
     "homepage": "",
     "language": "CSS",
+    "branch": "bundle",
+    "archived": true,
     "stars": 0,
     "updated": "2026-11-26T08:06:43Z",
     "languages": [
       "CSS"
-    ]
+    ],
+    "files": {
+      "license": "LICENSE"
+    }
   },
   {
     "name": "CoM",
@@ -44,9 +97,15 @@
     "url": "https://github.com/aitji/CoM",
     "homepage": "",
     "language": "",
+    "branch": "sources",
+    "archived": false,
     "stars": 0,
     "updated": "2026-11-14T16:31:29Z",
-    "languages": []
+    "languages": [],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "aitji",
@@ -54,9 +113,15 @@
     "url": "https://github.com/aitji/aitji",
     "homepage": "https://github.com/aitji",
     "language": "",
+    "branch": "main",
+    "archived": false,
     "stars": 0,
     "updated": "2026-11-12T06:46:01Z",
-    "languages": []
+    "languages": [],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "tpsc-livestream",
@@ -64,13 +129,19 @@
     "url": "https://github.com/aitji/tpsc-livestream",
     "homepage": "",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": true,
     "stars": 0,
     "updated": "2026-11-09T10:38:30Z",
     "languages": [
       "JavaScript",
       "CSS",
       "HTML"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "qof.aitji.xyz",
@@ -78,38 +149,19 @@
     "url": "https://github.com/aitji/qof.aitji.xyz",
     "homepage": "https://qof.aitji.xyz",
     "language": "HTML",
+    "branch": "main",
+    "archived": false,
     "stars": 0,
     "updated": "2026-11-08T12:17:52Z",
     "languages": [
       "HTML",
       "JavaScript",
       "CSS"
-    ]
-  },
-  {
-    "name": "QoF",
-    "description": "A Minecraft Bedrock addon that adds small vanilla-friendly features. Each module is configurable through the in-game pack settings panel.",
-    "url": "https://github.com/aitji/QoF",
-    "homepage": "https://qof.aitji.xyz",
-    "language": "",
-    "stars": 7,
-    "updated": "2026-11-06T06:44:14Z",
-    "languages": []
-  },
-  {
-    "name": "songs.tp.aitji.xyz",
-    "description": "morning song request. pr @ thatakophitthayakhom",
-    "url": "https://github.com/aitji/songs.tp.aitji.xyz",
-    "homepage": "https://songs.tp.aitji.xyz",
-    "language": "JavaScript",
-    "stars": 0,
-    "updated": "2026-11-06T03:29:49Z",
-    "languages": [
-      "JavaScript",
-      "TypeScript",
-      "CSS",
-      "HTML"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "aitji.xyz",
@@ -117,13 +169,19 @@
     "url": "https://github.com/aitji/aitji.xyz",
     "homepage": "https://aitji.xyz",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": false,
     "stars": 0,
     "updated": "2026-11-01T13:25:16Z",
     "languages": [
       "JavaScript",
       "HTML",
       "TypeScript"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "brute-force",
@@ -131,11 +189,17 @@
     "url": "https://github.com/aitji/brute-force",
     "homepage": "",
     "language": "Python",
+    "branch": "main",
+    "archived": true,
     "stars": 0,
     "updated": "2026-10-25T01:54:19Z",
     "languages": [
       "Python"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "practice",
@@ -143,11 +207,17 @@
     "url": "https://github.com/aitji/practice",
     "homepage": "",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": true,
     "stars": 0,
     "updated": "2026-10-25T01:50:47Z",
     "languages": [
       "JavaScript"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "anti-roblox",
@@ -155,11 +225,17 @@
     "url": "https://github.com/aitji/anti-roblox",
     "homepage": "",
     "language": "Python",
+    "branch": "main",
+    "archived": true,
     "stars": 3,
     "updated": "2026-10-25T01:46:10Z",
     "languages": [
       "Python"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "7tv-anywhere",
@@ -167,13 +243,18 @@
     "url": "https://github.com/aitji/7tv-anywhere",
     "homepage": "https://aitji.xyz/get/7tv",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": false,
     "stars": 1,
     "updated": "2026-08-20T14:24:33Z",
     "languages": [
       "JavaScript",
       "CSS",
       "HTML"
-    ]
+    ],
+    "files": {
+      "readme": "README.md"
+    }
   },
   {
     "name": "addon",
@@ -181,13 +262,19 @@
     "url": "https://github.com/aitji/addon",
     "homepage": "",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": false,
     "stars": 3,
     "updated": "2026-07-17T02:52:24Z",
     "languages": [
       "JavaScript",
       "mcfunction",
       "Python"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   },
   {
     "name": "tools",
@@ -195,11 +282,17 @@
     "url": "https://github.com/aitji/tools",
     "homepage": "",
     "language": "JavaScript",
+    "branch": "main",
+    "archived": false,
     "stars": 0,
     "updated": "2026-03-26T11:58:59Z",
     "languages": [
       "JavaScript",
       "Python"
-    ]
+    ],
+    "files": {
+      "readme": "README.md",
+      "license": "LICENSE"
+    }
   }
 ]
