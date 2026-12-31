@@ -64,6 +64,20 @@
         })
     }
 
+    const arrows = {
+        left: "M13 8H3m4-4L3 8l4 4",
+        right: "M3 8h10M9 4l4 4-4 4",
+        down: "M8 3v10m-4-4 4 4 4-4",
+        diagonal: "M4 12l8-8M5 4h7v7",
+        external: "M7 9l6-6M8 3h5v5M5 4H3v9h9v-2"
+    }
+
+    function arrow(direction = "diagonal") {
+        return `<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true"><path d="${arrows[direction]}"/></svg>`
+    }
+
     function iconSpan(name, extraClass) {
         return '<span class="icon' + (extraClass ? " " + extraClass : "") +
             '" style="-webkit-mask-image:url(/img/icons/' + name + '.svg);mask-image:url(/img/icons/' + name + '.svg)" aria-hidden="true"></span>'
@@ -136,6 +150,7 @@
         formatDate: formatDate,
         debounce: debounce,
         getThaiTime: getThaiTime,
+        arrow,
         iconSpan: iconSpan,
     }
 })()

@@ -33,7 +33,7 @@
             <div class="key-notes" aria-live="polite">
                 ${keys.map(([id, name, note, url, link], i) => `
                 <p id="key-${id}" ${i ? "hidden" : ""}><strong>${name}</strong> ${note}
-                    <a href="${url}">${link} ${AITJI.Utils.iconSpan("arrow-left")}</a>
+                    <a href="${url}">${link} ${AITJI.Utils.arrow()}</a>
                 </p>`).join("")}
             </div>
         </section>`
@@ -133,7 +133,7 @@
                         <a class="social-btn" href="https://github.com/aitji" aria-label="github">${AITJI.Utils.iconSpan("github")}</a>
                         <a class="social-btn" href="https://www.youtube.com/@aitji-gamer" aria-label="youtube">${AITJI.Utils.iconSpan("youtube")}</a>
                         <a class="social-btn" href="/discord" data-external aria-label="discord">${AITJI.Utils.iconSpan("discord")}<span id="hero-discord-slot"></span></a>
-                        <a class="meet" href="/about">about me ${AITJI.Utils.iconSpan("arrow-left")}</a>
+                        <a class="meet" href="/about">about me ${AITJI.Utils.arrow("right")}</a>
                     </div>
                 </div>
                 <div class="photo">
@@ -141,7 +141,7 @@
                         <img src="/img/mewo.webp" fetchpriority="high" alt="a cat reading a book full of the word meow" width="512" height="632" />
                     </button>
                     <div class="caption">
-                        <button class="enlarge" aria-label="open full photo">mewo.jpg ${AITJI.Utils.iconSpan("arrow-left")}</button>
+                        <button class="enlarge" aria-label="open full photo">mewo.jpg ${AITJI.Utils.arrow()}</button>
                         <label for="pet"><span role="status">pet the cat</span></label>
                     </div>
                 </div>
@@ -156,13 +156,13 @@
             <section class="wide picks">
                 <div class="section-head">
                     <h2>stuff i've made</h2>
-                    <a href="/projects">all projects ${AITJI.Utils.iconSpan("arrow-left")}</a>
+                    <a href="/projects">all projects ${AITJI.Utils.arrow("right")}</a>
                 </div>
                 <div class="showcase">
                     ${picks.map(item => `
                         <a class="pick" href="/projects/${item.slug}">
                             ${cover(item)}
-                            <h3>${item.title}${AITJI.Utils.iconSpan("arrow-left")}</h3>
+                            <h3>${item.title}${AITJI.Utils.arrow()}</h3>
                             <p>${item.description}</p>
                         </a>`).join("")}
                 </div>
@@ -171,12 +171,12 @@
                 <a href="https://addon.aitji.xyz">
                     ${AITJI.Utils.iconSpan("domain")}
                     <span><strong>addon.aitji.xyz</strong>free Bedrock add-ons from my <i>YouTube videos</i></span>
-                    ${AITJI.Utils.iconSpan("arrow-left")}
+                    ${AITJI.Utils.arrow()}
                 </a>
                 <a href="/discord" data-external>
                     ${AITJI.Utils.iconSpan("discord")}
                     <span><strong>aitji.xyz/discord</strong>come hang out in my <i>Discord</i></span>
-                    ${AITJI.Utils.iconSpan("arrow-left")}
+                    ${AITJI.Utils.arrow()}
                 </a>
             </nav>
             <section class="wide friends" id="friends">
@@ -261,7 +261,7 @@
         return `
             <a href="/projects/${slug}" class="post-card${item ? " featured" : ""}" data-lang="${u.escapeHtml(languages.join(","))}">
                 <div class="project-copy">
-                    <h2>${u.escapeHtml(title)} ${u.iconSpan("arrow-left")}</h2>
+                    <h2>${u.escapeHtml(title)} ${u.arrow()}</h2>
                     ${description ? `<p>${u.escapeHtml(description)}</p>` : ""}
                     ${meta}
                 </div>
@@ -302,13 +302,13 @@
                     </div>
                     <input id="sample-input" aria-label="try 7TV emotes" placeholder="type something..." maxlength="90" autocomplete="off" spellcheck="false" value="hi :neuroJAM:" />
                 </div>
-                <h2><a href="/projects/7tv-anywhere">7TV Anywhere ${AITJI.Utils.iconSpan("arrow-left")}</a></h2>
+                <h2><a href="/projects/7tv-anywhere">7TV Anywhere ${AITJI.Utils.arrow()}</a></h2>
                 <p>tap an emote or type its name between colons. this little preview stays here.</p>
             </section>
             <section id="qof-demo">
                 <img class="swap" loading="lazy" decoding="async" src="/img/demo/swap.webp" data-loop="/img/demo/swap-loop.webp"
                     width="544" height="306" alt="swapping torches between hands by sneaking twice in Bedrock" />
-                <h2><a href="/projects/qof">Quality of Feature ${AITJI.Utils.iconSpan("arrow-left")}</a></h2>
+                <h2><a href="/projects/qof">Quality of Feature ${AITJI.Utils.arrow()}</a></h2>
                 <p>watch the torches. sneaking twice swaps what's in my hands without opening my inventory.</p>
             </section>
         </div>`
@@ -326,7 +326,7 @@
                 <header class="project-heading">
                     <h1 class="page-title">projects</h1>
                     <button class="motion" type="button" hidden></button>
-                    <a href="#all">all projects ${AITJI.Utils.iconSpan("arrow-left")}</a>
+                    <a href="#all">all projects ${AITJI.Utils.arrow("down")}</a>
                 </header>
                 ${demos()}
                 <div id="all">${projectList(repos)}</div>
@@ -356,7 +356,7 @@
     function projectLoading() {
         return `
             <div class="post-page wide detail-loading">
-                <a href="/projects" class="back-link">${AITJI.Utils.iconSpan("arrow-left")} back to projects</a>
+                <a href="/projects" class="back-link">${AITJI.Utils.arrow("left")} back to projects</a>
                 <div role="status" aria-label="loading project" aria-busy="true">${skeleton()}</div>
             </div>`
     }
@@ -364,7 +364,7 @@
     function projectNotFound() {
         return (
             '<div class="post-page container">' +
-            '<a href="/projects" class="back-link">' + AITJI.Utils.iconSpan("arrow-left") + "<span>back to projects</span></a>" +
+            '<a href="/projects" class="back-link">' + AITJI.Utils.arrow("left") + "<span>back to projects</span></a>" +
             '<h1 class="page-title">project not found</h1>' +
             '<p class="muted">couldn\'t find a repo matching that slug.</p>' +
             "</div>"
@@ -404,7 +404,7 @@
         const summary = `<p>${u.escapeHtml(description || "you can find the source on GitHub.")}</p>`
         return `
             <div class="post-page wide">
-                <a href="/projects" class="back-link">${u.iconSpan("arrow-left")} back to projects</a>
+                <a href="/projects" class="back-link">${u.arrow("left")} back to projects</a>
                 <article class="project-detail${item ? " illustrated" : ""}">
                     <header>
                         <h1 class="post-title">${u.escapeHtml(title)}</h1>
@@ -415,7 +415,7 @@
                         ${repo.files?.license && !repo.files.readme ? "" : summary}
                         ${item ? `<p>${item.detail}</p>` : ""}
                         <div class="cta-row">
-                            ${site ? `<a class="btn btn-accent" href="${u.escapeHtml(site)}" data-external>${item?.action || "visit site"} ${u.iconSpan("external-link")}</a>` : ""}
+                            ${site ? `<a class="btn btn-accent" href="${u.escapeHtml(site)}" data-external>${item?.action || "visit site"} ${u.arrow("external")}</a>` : ""}
                             ${["7tv-anywhere", "qof"].includes(slug) ? `<a class="btn" href="/projects#${item.art}-demo">${slug === "qof" ? "watch it" : "try it"}</a>` : ""}
                             <a class="btn" href="${u.escapeHtml(repo.url)}">${u.iconSpan("github")}view on github</a>
                         </div>
@@ -427,7 +427,7 @@
                     <div>
                         ${more.map(pick => `
                             <a href="/projects/${pick.slug}">${cover(pick)}
-                                <span>${pick.title}</span>${u.iconSpan("arrow-left")}
+                                <span>${pick.title}</span>${u.arrow()}
                             </a>`).join("")}
                     </div>
                 </section>
