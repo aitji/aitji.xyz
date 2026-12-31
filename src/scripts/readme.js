@@ -75,7 +75,11 @@ export function readme(text, repo, branch) {
                 url.href.startsWith("https://raw.githubusercontent.com/aitji/")) {
                 image.loading = "lazy"
                 image.referrerPolicy = "no-referrer"
-                image.onerror = alt
+                image.onerror = () => {
+                    if (!url.href.startsWith(cdn)) return alt()
+                    image.onerror = alt
+                    image.src = url.href.replace(cdn, `https://raw.githubusercontent.com/aitji/${repo}/${branch}/`)
+                }
                 image.src = url.href
                 continue
             }

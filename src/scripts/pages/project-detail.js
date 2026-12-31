@@ -44,8 +44,12 @@
                     markdown ? import("/scripts/readme.js").catch(() => null) : null
                 ])
                 if (signal.aborted) return
-                if (renderer) panel.replaceChildren(renderer.readme(text, repo, branch))
-                else {
+                if (renderer) {
+                    panel.replaceChildren(renderer.readme(text, repo, branch))
+                    if (location.hash.startsWith("#readme-") && !panel.hidden) {
+                        document.getElementById(location.hash.slice(1))?.scrollIntoView()
+                    }
+                } else {
                     const pre = document.createElement("pre")
                     pre.className = "file-text"
                     pre.textContent = text
