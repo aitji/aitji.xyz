@@ -31,6 +31,23 @@ function formatAlerts(doc) {
     }
 }
 
+function loadImage(image, url, alt) {
+    image.loading = "lazy"
+    image.decoding = "async"
+    image.referrerPolicy = "no-referrer"
+    image.classList.add("skeleton-line")
+    if (/\.svg$/i.test(url.pathname)) image.classList.add("readme-badge")
+    image.onload = () => image.classList.remove("skeleton-line")
+    image.onerror = () => {
+        const file = url.href.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
+        if (!file) return alt()
+        const [, name, ref, path] = file
+        image.onerror = alt
+        image.src = `https://raw.githubusercontent.com/aitji/${name}/${ref || "HEAD"}/${path}`
+    }
+    image.src = url.href
+}
+
 export function readme(text, repo, branch) {
     const doc = DOMPurify.sanitize(marked.parse(text), options)
     const github = "https://github.com/aitji/" + repo
@@ -102,14 +119,7 @@ export function readme(text, repo, branch) {
             const url = new URL(src, cdn)
             if (url.href.startsWith("https://cdn.jsdelivr.net/gh/aitji/") ||
                 url.href.startsWith("https://raw.githubusercontent.com/aitji/")) {
-                image.loading = "lazy"
-                image.referrerPolicy = "no-referrer"
-                image.onerror = () => {
-                    if (!url.href.startsWith(cdn)) return alt()
-                    image.onerror = alt
-                    image.src = url.href.replace(cdn, `https://raw.githubusercontent.com/aitji/${repo}/${branch}/`)
-                }
-                image.src = url.href
+                loadImage(image, url, alt)
                 continue
             }
         } catch { }
