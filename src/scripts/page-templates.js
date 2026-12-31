@@ -72,9 +72,11 @@
             ? `<img loading="lazy" src="/img/friends/${photo || github || name}.webp" width="320" height="320" alt="" />`
             : `<span class="initial" aria-hidden="true">${name[0]}</span>`
         const print = `
-            ${avatar}
-            <strong>${name} ${url ? AITJI.Utils.iconSpan(github ? "github" : "domain") : ""}</strong>
-            <span>${role} human</span>`
+            <span class="friend-print">
+                ${avatar}
+                <strong>${name} ${url ? AITJI.Utils.iconSpan(github ? "github" : "domain") : ""}</strong>
+                <span>${role} human</span>
+            </span>`
         return url
             ? `<a class="friend" ${linkAttrs(url)}>${print}</a>`
             : `<div class="friend">${print}</div>`
