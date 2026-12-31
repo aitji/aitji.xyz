@@ -7,9 +7,9 @@ const options = {
         "p", "div", "span", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6",
         "a", "picture", "source", "img", "strong", "b", "em", "i", "s", "del", "sup", "sub", "kbd",
         "ul", "ol", "li", "pre", "code", "blockquote", "details", "summary",
-        "table", "thead", "tbody", "tr", "th", "td"
+        "table", "thead", "tbody", "tfoot", "tr", "th", "td", "abbr"
     ],
-    ALLOWED_ATTR: ["href", "src", "srcset", "media", "alt", "title", "open", "width", "height", "align"],
+    ALLOWED_ATTR: ["href", "src", "srcset", "media", "alt", "title", "open", "width", "height", "align", "colspan", "rowspan"],
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false
 }
@@ -98,7 +98,8 @@ export function readme(text, repo, branch) {
 
     formatAlerts(doc)
     for (const el of doc.querySelectorAll("[align]")) {
-        if (el.matches('div[align="center" i], p[align="center" i]')) el.classList.add("readme-center")
+        const align = el.getAttribute("align").trim().toLowerCase()
+        if (["left", "center", "right"].includes(align)) el.classList.add("readme-" + align)
         el.removeAttribute("align")
     }
     preparePictures(doc, cdn)
@@ -116,6 +117,7 @@ export function readme(text, repo, branch) {
     for (let heading of doc.querySelectorAll("h1,h2,h3,h4,h5,h6")) {
         if (heading.tagName === "H1") {
             const title = document.createElement("h2")
+            title.className = heading.className
             title.append(...heading.childNodes)
             heading.replaceWith(title)
             heading = title
