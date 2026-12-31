@@ -36,9 +36,35 @@ function repositoryImage(url) {
         url.href.startsWith("https://raw.githubusercontent.com/aitji/")
 }
 
-function storeCount(url) {
-    return url.origin === "https://img.shields.io" &&
-        /^\/(amo|chrome-web-store)\/users\/[\w.-]+$/.test(url.pathname)
+function directImage(url) {
+    if (url.username || url.password) return false
+    return repositoryImage(url) || url.origin === "https://img.shields.io" ||
+        (url.origin === "https://capsule-render.vercel.app" && url.pathname === "/api") ||
+        (url.origin === "https://api.star-history.com" && url.pathname === "/svg")
+}
+
+async function githubImages(repo, branch, signal) {
+    const timeout = AbortSignal.timeout(5000)
+    const response = await fetch("https://api.github.com/repos/aitji/" + repo + "/readme?ref=" + branch, {
+        headers: { Accept: "application/vnd.github.html+json" },
+        referrerPolicy: "no-referrer",
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+    })
+    if (!response.ok) return
+    const doc = DOMPurify.sanitize(await response.text(), {
+        RETURN_DOM_FRAGMENT: true,
+        ALLOWED_TAGS: ["img", "source"],
+        ALLOWED_ATTR: ["src", "srcset", "data-canonical-src", "data-canonical-srcset"]
+    })
+    const images = new Map()
+    for (const el of doc.querySelectorAll("img, source")) {
+        const original = el.dataset.canonicalSrc || el.dataset.canonicalSrcset
+        const proxy = el.getAttribute("src") || el.getAttribute("srcset")
+        if (original && proxy?.startsWith("https://camo.githubusercontent.com/")) {
+            try { images.set(new URL(original).href, proxy) } catch { }
+        }
+    }
+    return images
 }
 
 function preparePictures(doc, cdn) {
@@ -51,7 +77,7 @@ function preparePictures(doc, cdn) {
         if (source.parentElement?.tagName === "PICTURE" && src && !/[\s,]/.test(src) && media) {
             try {
                 const url = new URL(src, cdn)
-                if (repositoryImage(url)) {
+                if (directImage(url)) {
                     source.srcset = url.href
                     if (scheme === "dark" || scheme === "light") {
                         source.media = scheme === media[1].toLowerCase() ? "all" : "not all"
@@ -72,25 +98,48 @@ function preparePictures(doc, cdn) {
     }
 }
 
-function loadImage(image, url, alt) {
+function loadImage(image, url, alt, githubCopy) {
     image.loading = "lazy"
     image.decoding = "async"
     image.referrerPolicy = "no-referrer"
     image.classList.add("skeleton-line")
-    if (/\.svg$/i.test(url.pathname) || storeCount(url)) image.classList.add("readme-badge")
+    if (url.origin === "https://img.shields.io") {
+        image.classList.add("readme-badge")
+        if (/^\/(amo|chrome-web-store)\/users\/[\w.-]+$/.test(url.pathname)) {
+            image.closest("p")?.classList.add("readme-store-links")
+        }
+    } else if (url.origin === "https://capsule-render.vercel.app") {
+        const height = Number(url.searchParams.get("height"))
+        if (height > 0 && height <= 1000) image.style.setProperty("--preview-ratio", "854 / " + height)
+    } else if (url.origin === "https://count.getloli.com") {
+        image.classList.add("readme-counter")
+    } else if (/\.svg$/i.test(url.pathname) && (image.hasAttribute("height") || !image.closest("picture")?.querySelector("source"))) {
+        image.classList.add("readme-badge")
+    }
     image.onload = () => image.classList.remove("skeleton-line")
+    const fromGithub = async href => {
+        image.onerror = alt
+        const src = await githubCopy(href)
+        if (src) image.src = src
+        else alt()
+    }
     image.onerror = () => {
-        const file = (image.currentSrc || url.href).match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
-        if (!file) return alt()
-        const [, name, ref, path] = file
+        const href = image.currentSrc || url.href
         image.closest("picture")?.querySelectorAll("source").forEach(source => source.remove())
+        const file = href.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
+        if (!file) return repositoryImage(url) ? alt() : fromGithub(href)
+        const [, name, ref, path] = file
         image.onerror = alt
         image.src = `https://raw.githubusercontent.com/aitji/${name}/${ref || "HEAD"}/${path}`
     }
-    image.src = url.href
+    if (directImage(url)) image.src = url.href
+    else {
+        image.removeAttribute("src")
+        fromGithub(url.href)
+    }
 }
 
-export function readme(text, repo, branch) {
+export function readme(text, repo, branch, signal) {
     const doc = DOMPurify.sanitize(marked.parse(text), options)
     const github = "https://github.com/aitji/" + repo
     const blob = github + "/blob/" + branch + "/"
@@ -150,6 +199,12 @@ export function readme(text, repo, branch) {
         link.removeAttribute("href")
     }
 
+    let copies
+    const githubCopy = async href => {
+        copies ??= githubImages(repo, branch, signal).catch(() => null)
+        return (await copies)?.get(href)
+    }
+
     for (const image of doc.querySelectorAll("img")) {
         const src = image.getAttribute("src")
         const alt = () => {
@@ -160,9 +215,8 @@ export function readme(text, repo, branch) {
         if (!src) { alt(); continue }
         try {
             const url = new URL(src, cdn)
-            if (repositoryImage(url) || storeCount(url)) {
-                if (storeCount(url)) image.closest("p")?.classList.add("readme-store-links")
-                loadImage(image, url, alt)
+            if (url.protocol === "https:" && !url.username && !url.password) {
+                loadImage(image, url, alt, githubCopy)
                 continue
             }
         } catch { }

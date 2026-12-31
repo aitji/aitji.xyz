@@ -45,7 +45,7 @@
                 ])
                 if (signal.aborted) return
                 if (renderer) {
-                    panel.replaceChildren(renderer.readme(text, repo, branch))
+                    panel.replaceChildren(renderer.readme(text, repo, branch, signal))
                     if (location.hash.startsWith("#readme-") && !panel.hidden) {
                         document.getElementById(location.hash.slice(1))?.scrollIntoView()
                     }
