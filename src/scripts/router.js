@@ -9,6 +9,7 @@
     var navTabsEl = null
     var navIndicatorEl = null
     var currentCleanup = null
+    var renderId = 0
     var lastPathname = null
 
     function registerView(path, def) { views[path] = def }
@@ -152,12 +153,18 @@
         if (!isPopState) window.scrollTo({ top: 0, behavior: "instant" })
     }
 
-    async function useResult(result) {
+    async function useResult(result, id) {
         if (result && typeof result.then === "function") result = await result
+        if (id !== renderId) {
+            result?.cleanup?.()
+            return false
+        }
         if (result && typeof result.cleanup === "function") currentCleanup = result.cleanup
+        return true
     }
 
     async function render(pathname, opts) {
+        var id = ++renderId
         opts = opts || {}
         var hash = opts.hash || ""
         var match = matchRoute(pathname)
@@ -187,7 +194,7 @@
         var usePrerendered = opts.initial && prerenderedRoute && normalize(prerenderedRoute) === normalize(pathname)
 
         if (usePrerendered) {
-            if (typeof def.mount === "function") await useResult(def.mount(viewEl, match.params))
+            if (typeof def.mount === "function" && !await useResult(def.mount(viewEl, match.params), id)) return
             updateActiveTab(pathname)
             lastPathname = normalize(pathname)
             scrollForNav(hash, !!opts.isPopState)
@@ -195,7 +202,7 @@
         }
 
         viewEl.innerHTML = ""
-        await useResult(def.render(viewEl, match.params))
+        if (!await useResult(def.render(viewEl, match.params), id)) return
         applyViewMeta(def, match.params, pathname)
         updateActiveTab(pathname)
         lastPathname = normalize(pathname)
