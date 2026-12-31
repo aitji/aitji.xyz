@@ -87,19 +87,19 @@
             slug: "7tv-anywhere", title: "7TV Anywhere", art: "7tv",
             description: "Bring 7TV emotes to text fields and rendered text on any website*",
             detail: "Bring the emotes you love to chats, comments, and conversations across the web. 7TV Anywhere recognizes 7TV and configured Twitch channel emote names in supported webpages, displays their familiar images alongside the text, and helps you find emotes with quick autocomplete and an in-page picker.",
-            url: "/get/7tv", action: "get the extension"
+            url: "/get/7tv", action: "install"
         },
         {
             slug: "qof", title: "Quality of Feature", art: "qof",
             description: "A Minecraft Bedrock achievement friendly addon that adds small vanilla-friendly features.",
             detail: "Dynamic lighting, Open linked doors, fence gates and trapdoors with a single interaction, Repair damaged anvils with iron ingot, Hardens Concrete powder when touches water and many many more.",
-            url: "https://qof.aitji.xyz", action: "explore the add-on"
+            url: "https://qof.aitji.xyz", action: "explore"
         },
         {
             slug: "com", title: "Chain of Mining", art: "com",
             description: "Break one block, and chain-mine the whole vein, tree, crop field, or leaf cluster at once.",
             detail: "A Minecraft Bedrock Chain Mining achievement friendly add-on lets players save time by breaking a single block to instantly mine an entire ore vein, tree, crop field, or cluster of leaves.",
-            url: "https://www.curseforge.com/minecraft-bedrock/addons/chain-of-mining", action: "get the add-on"
+            url: "https://www.curseforge.com/minecraft-bedrock/addons/chain-of-mining", action: "curseforge"
         }
     ]
 
@@ -328,7 +328,7 @@
                 <header class="project-heading">
                     <h1 class="page-title">projects</h1>
                     <button class="motion" type="button" hidden></button>
-                    <a href="#all">all projects ${AITJI.Utils.arrow("down")}</a>
+                    <a href="#all" aria-label="browse all projects">browse ${AITJI.Utils.arrow("down")}</a>
                 </header>
                 ${demos()}
                 <div id="all">${projectList(repos)}</div>
@@ -355,10 +355,12 @@
                 <button type="button" class="btn" id="reset-search" hidden>clear filters</button>`
     }
 
+    const allProjects = `<a href="/projects" class="back-link">${AITJI.Utils.arrow("left")} all projects</a>`
+
     function projectLoading() {
         return `
             <div class="post-page wide detail-loading">
-                <a href="/projects" class="back-link">${AITJI.Utils.arrow("left")} back to projects</a>
+                ${allProjects}
                 <div role="status" aria-label="loading project" aria-busy="true">${skeleton()}</div>
             </div>`
     }
@@ -366,7 +368,7 @@
     function projectNotFound() {
         return (
             '<div class="post-page container">' +
-            '<a href="/projects" class="back-link">' + AITJI.Utils.arrow("left") + "<span>back to projects</span></a>" +
+            allProjects +
             '<h1 class="page-title">project not found</h1>' +
             '<p class="muted">couldn\'t find a repo matching that slug.</p>' +
             "</div>"
@@ -413,10 +415,12 @@
             slug === "songs-thatako-net" || slug === "songs-tp-aitji-xyz" ? "https://songs.tp.aitji.xyz" :
             item?.url || (!retired && /^https:\/\//i.test(repo.homepage) ? repo.homepage : "")
         const more = picks.filter(pick => pick !== item)
+        const action = item?.action || "visit site"
+        const siteLabel = slug === "com" ? title + " on curseforge" : `${action}${item ? "" : " for"} ${title}`
         const summary = `<p>${u.escapeHtml(description || "you can find the source on GitHub.")}</p>`
         return `
             <div class="post-page wide">
-                <a href="/projects" class="back-link">${u.arrow("left")} back to projects</a>
+                ${allProjects}
                 <article class="project-detail${item ? " illustrated" : ""}">
                     <header>
                         <div class="post-heading">
@@ -429,9 +433,9 @@
                         ${repo.files?.license && !repo.files.readme ? "" : summary}
                         ${item ? `<p>${item.detail}</p>` : ""}
                         <div class="cta-row">
-                            ${site ? `<a class="btn btn-accent" ${linkAttrs(site)}>${item?.action || "visit site"} ${u.arrow("external")}</a>` : ""}
-                            ${["7tv-anywhere", "qof"].includes(slug) ? `<a class="btn" href="/projects#${item.art}-demo">${slug === "qof" ? "watch it" : "try it"}</a>` : ""}
-                            <a class="btn" ${linkAttrs(repo.url)}>${u.iconSpan("github")}view on github</a>
+                            ${site ? `<a class="btn btn-accent" ${linkAttrs(site)} aria-label="${u.escapeHtml(siteLabel)}">${action} ${u.arrow("external")}</a>` : ""}
+                            ${["7tv-anywhere", "qof"].includes(slug) ? `<a class="btn" href="/projects#${item.art}-demo" aria-label="${slug === "qof" ? "watch" : "try"} ${u.escapeHtml(title)} demo">demo</a>` : ""}
+                            <a class="btn" ${linkAttrs(repo.url)} aria-label="view ${u.escapeHtml(title)} on github">${u.iconSpan("github")}github</a>
                         </div>
                     </div>
                 </article>
