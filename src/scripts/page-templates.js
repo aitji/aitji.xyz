@@ -253,7 +253,6 @@
                 ${languages.map((lang, i) => `<span data-language="${u.escapeHtml(lang)}" ${compact && i ? "hidden" : ""}><i class="lang-dot" style="background:${u.LANG_COLOR[lang] || "var(--text-faint)"}"></i>${u.escapeHtml(lang)}</span>`).join("")}
                 ${repo.stars > 0 ? `<span>★ ${repo.stars} ${repo.stars === 1 ? "star" : "stars"}</span>` : ""}
                 ${updated ? `<span>${u.iconSpan("calendar")}${u.formatDate(String(updated).slice(0, 10))}</span>` : ""}
-                ${!compact && repo.release ? `<a class="release-link" ${linkAttrs(repo.url + "/releases/tag/" + encodeURIComponent(repo.release))}>latest release ${u.escapeHtml(repo.release)} ${u.arrow()}</a>` : ""}
             </div>`
         return { slug, item, title, description, meta, languages }
     }
@@ -394,6 +393,16 @@
             </section>`
     }
 
+    function releaseLink(repo) {
+        if (!repo.release) return ""
+        const { escapeHtml, arrow } = AITJI.Utils
+        const tag = escapeHtml(repo.release)
+        const url = repo.url + "/releases/tag/" + encodeURIComponent(repo.release)
+        return `<a class="release-link" ${linkAttrs(url)} title="latest release ${tag} on GitHub" aria-label="latest release ${tag} on GitHub">
+            <span class="release-tag"><span>${tag}</span> ${arrow()}</span>
+        </a>`
+    }
+
     function projectDetail(repo) {
         if (!repo) return projectNotFound()
         const u = AITJI.Utils
@@ -410,7 +419,9 @@
                 <a href="/projects" class="back-link">${u.arrow("left")} back to projects</a>
                 <article class="project-detail${item ? " illustrated" : ""}">
                     <header>
-                        <h1 class="post-title">${u.escapeHtml(title)}</h1>
+                        <div class="post-heading">
+                            <h1 class="post-title">${u.escapeHtml(title)}</h1>${releaseLink(repo)}
+                        </div>
                         ${meta}
                     </header>
                     ${item ? cover(item, true) : ""}

@@ -65,7 +65,7 @@ const minifyJSONFile = async file => {
 }
 
 const cdn = 'https://cdn.jsdelivr.net/gh/aitji/aBit@bundle/'
-const stylesheet = cdn + 'dye/aitji.css?v=5'
+const stylesheet = cdn + 'dye/aitji.css?v=6'
 const assets = [
     'fonts/syne-latin-wght-normal.woff2',
     'fonts/dm-sans-latin-wght-normal.woff2',
@@ -81,7 +81,7 @@ async function checkCDN() {
         const response = await fetch(stylesheet, { signal })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const css = await response.text()
-        if (!css.includes('.readme-store-links')) throw new Error('outdated aBit stylesheet')
+        if (!css.includes('.release-tag') || !css.includes('.friend-print')) throw new Error('outdated aBit stylesheet')
         const urls = new Set(Array.from(css.matchAll(/url\(["']?(\.\.\/[^"')]+)["']?\)/g), m => new URL(m[1], stylesheet).href))
         for (const asset of assets) {
             if (!urls.has(cdn + asset)) throw new Error(`unexpected path for ${asset}`)
