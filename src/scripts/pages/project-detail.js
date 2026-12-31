@@ -98,8 +98,8 @@
         var repos
         try { repos = await AITJI.Data.fetchRepos() }
         catch (e) {
-            if (loading.isConnected) loading.querySelector('[role="status"]').innerHTML =
-                `<p>couldn't load this project. <a href="https://github.com/aitji">visit GitHub</a></p>`
+            if (loading.isConnected) loading.querySelector('[role="status"]').outerHTML =
+                `<p role="alert">couldn't load this project. <a href="https://github.com/aitji">visit GitHub</a></p>`
             return
         }
 
