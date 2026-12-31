@@ -5,13 +5,30 @@ const options = {
     RETURN_DOM_FRAGMENT: true,
     ALLOWED_TAGS: [
         "p", "div", "span", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6",
-        "a", "img", "strong", "b", "em", "i", "s", "del", "sup", "sub", "kbd",
+        "a", "picture", "img", "strong", "b", "em", "i", "s", "del", "sup", "sub", "kbd",
         "ul", "ol", "li", "pre", "code", "blockquote", "details", "summary",
         "table", "thead", "tbody", "tr", "th", "td"
     ],
-    ALLOWED_ATTR: ["href", "src", "alt", "title", "open", "width", "height"],
+    ALLOWED_ATTR: ["href", "src", "alt", "title", "open", "width", "height", "align"],
     ALLOW_DATA_ATTR: false,
     ALLOW_ARIA_ATTR: false
+}
+
+function formatAlerts(doc) {
+    for (const quote of doc.querySelectorAll("blockquote")) {
+        const first = quote.firstElementChild
+        const text = first?.firstChild
+        if (first?.tagName !== "P" || text?.nodeType !== Node.TEXT_NODE) continue
+        const marker = text.data.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:\s+|$)/)
+        if (!marker) continue
+        const kind = marker[1].toLowerCase()
+        const label = document.createElement("strong")
+        label.textContent = kind[0].toUpperCase() + kind.slice(1)
+        text.deleteData(0, marker[0].length)
+        if (!first.textContent && !first.childElementCount) first.remove()
+        quote.className = "readme-alert " + kind
+        quote.prepend(label)
+    }
 }
 
 export function readme(text, repo, branch) {
@@ -19,6 +36,18 @@ export function readme(text, repo, branch) {
     const github = "https://github.com/aitji/" + repo
     const blob = github + "/blob/" + branch + "/"
     const cdn = "https://cdn.jsdelivr.net/gh/aitji/" + repo + "@" + branch + "/"
+
+    formatAlerts(doc)
+    for (const el of doc.querySelectorAll("[align]")) {
+        if (el.matches('div[align="center" i], p[align="center" i]')) el.classList.add("readme-center")
+        el.removeAttribute("align")
+    }
+    for (const picture of doc.querySelectorAll("picture")) {
+        const group = document.createElement("span")
+        if (picture.querySelector("img + img")) group.className = "readme-art"
+        group.append(...picture.childNodes)
+        picture.replaceWith(group)
+    }
 
     const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {
