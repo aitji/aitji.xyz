@@ -280,7 +280,7 @@
         return buttons.map(([language, count]) => {
             const label = AITJI.Utils.escapeHtml(language)
             return `<button class="filter-chip${language === "all" ? " active" : ""}" data-lang="${label}"
-                aria-pressed="${language === "all"}">${label} (${count})</button>`
+                aria-pressed="${language === "all"}">${label} <span>(${count})</span></button>`
         }).join("")
     }
 
