@@ -39,7 +39,8 @@
     <style>
         body {
             background-color: var(--bg, #0c0a0b);
-            min-height: 100vh;
+            min-height: 100svh;
+            grid-template-columns: minmax(0, 1fr);
             display: grid;
             place-items: center;
             padding: 2rem 20px
@@ -58,7 +59,8 @@
             font-size: clamp(4rem, 19vw, 6.5rem);
             font-weight: 800;
             line-height: .85;
-            letter-spacing: -.1em
+            letter-spacing: -.04em;
+            padding-right: .18em
         }
 
         .get-word span {
@@ -110,7 +112,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
+            gap: .35rem 1rem;
+            flex-wrap: wrap;
             padding: .85rem 1rem;
             color: var(--text-muted);
             border-bottom: 1px solid var(--border)
@@ -118,6 +121,10 @@
 
         .get-item:last-child {
             border-bottom: 0
+        }
+
+        .get-item:focus-visible {
+            outline-offset: -3px
         }
 
         .get-item:hover {
@@ -132,10 +139,11 @@
         .get-item-path {
             color: var(--text-faint);
             font-family: var(--font-mono);
-            font-size: .72rem
+            font-size: .85rem
         }
 
         .get-home {
+            min-height: 44px;
             margin-top: 1rem
         }
 
