@@ -33,6 +33,11 @@
         dialog.onclick = event => {
             if (event.target === dialog) dialog.close()
         }
+        const stopHearts = () => {
+            if (reduced.matches) pet.getAnimations({ subtree: true }).forEach(animation => animation.finish())
+        }
+        reduced.addEventListener("change", stopHearts)
+        return { cleanup: () => reduced.removeEventListener("change", stopHearts) }
     }
 
     AITJI.Router.registerView("home", {
@@ -40,7 +45,7 @@
         description: AITJI.PageTemplates.homeDescription,
         render(container) {
             container.innerHTML = AITJI.PageTemplates.home()
-            mount(container)
+            return mount(container)
         },
         mount
     })

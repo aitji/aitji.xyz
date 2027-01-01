@@ -1,8 +1,8 @@
 const TAU = Math.PI * 2;
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (id) => document.getElementById(id);
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-const wait = (ms) => new Promise((done) => setTimeout(done, reduce ? 0 : ms));
+const wait = (ms) => reduced.matches ? Promise.resolve() : new Promise((done) => setTimeout(done, ms));
 const KNOWN = ["r", "me", "egg", "ping", "cdn", "alive"];
 const make = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -68,22 +68,20 @@ const buildCat = () => {
     hold = setTimeout(() => cat.eyes.textContent = cat.base, ms);
   };
   cat.shock = () => face("O.O", 700);
-  if (!reduce) {
-    const blink = () => {
-      if (cat.base === "o.o") face("-.-", 150);
-      setTimeout(blink, 3500 + Math.random() * 4500);
-    };
-    setTimeout(blink, 4e3);
-  }
+  const blink = () => {
+    if (!reduced.matches && cat.base === "o.o") face("-.-", 150);
+    setTimeout(blink, 3500 + Math.random() * 4500);
+  };
+  setTimeout(blink, 4e3);
   return wrap;
 };
 const typeInto = async (typed, ghost, text) => {
-  if (reduce) {
-    typed.textContent = text;
-    ghost.textContent = "";
-    return;
-  }
   for (let i = 1; i <= text.length; i++) {
+    if (reduced.matches) {
+      typed.textContent = text;
+      ghost.textContent = "";
+      return;
+    }
     typed.textContent = text.slice(0, i);
     ghost.textContent = text.slice(i);
     await wait(22 + Math.random() * 26);
@@ -200,31 +198,37 @@ const startField = (anchorOf, tracked) => {
     hole.style.setProperty("--ox", `${ox.toFixed(2)}px`);
     hole.style.setProperty("--oy", `${oy.toFixed(2)}px`);
     draw(dt);
-    requestAnimationFrame(frame);
+    id = requestAnimationFrame(frame);
   };
-  const play = () => {
-    if (running || reduce) return;
+  let id;
+  const sync = () => {
+    if (document.hidden || reduced.matches) {
+      running = false;
+      cancelAnimationFrame(id);
+      $("particles")?.replaceChildren();
+      return;
+    }
+    if (running) return;
     running = true;
     last = performance.now();
-    requestAnimationFrame(frame);
+    id = requestAnimationFrame(frame);
   };
-  if (!reduce) addEventListener("pointermove", (e) => {
+  addEventListener("pointermove", (e) => {
+    if (reduced.matches) return;
     tx = clamp((e.clientX - cx) / w, -1, 1) * 22;
     ty = clamp((e.clientY - cy) / h, -1, 1) * 22;
   }, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) running = false;
-    else play();
-  });
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", sync);
   new ResizeObserver(measure).observe(tracked);
   addEventListener("resize", measure);
   document.fonts?.ready.then(measure);
   setTimeout(measure, 1200);
   measure();
-  play();
+  sync();
   return {
     feed(x, y, count = 12) {
-      if (reduce) return;
+      if (reduced.matches) return;
       const layer = $("particles");
       if (!layer) return;
       const dx = cx + ox - x, dy = cy + oy - y;
@@ -271,7 +275,7 @@ const mountVoid = ({ sub, base }) => {
     hold = 0;
   };
   document.addEventListener("pointerdown", (e) => {
-    if (e.button > 0) return;
+    if (e.button > 0 || reduced.matches) return;
     at = { x: e.clientX, y: e.clientY };
     field.feed(at.x, at.y);
     cat.shock();
@@ -286,6 +290,7 @@ const mountVoid = ({ sub, base }) => {
   }, { passive: true });
   for (const type of ["pointerup", "pointercancel"]) addEventListener(type, stop);
   addEventListener("blur", stop);
+  reduced.addEventListener("change", stop);
   document.addEventListener("visibilitychange", stop);
   if (isVoid) runTerminal(sub);
 };
