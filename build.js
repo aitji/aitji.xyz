@@ -81,7 +81,7 @@ async function checkCDN() {
         const response = await fetch(stylesheet, { signal })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const css = await response.text()
-        if (!css.includes('--radius-xs')) throw new Error('outdated aBit stylesheet')
+        if (!css.includes('.readme-banner')) throw new Error('outdated aBit stylesheet')
         const urls = new Set(Array.from(css.matchAll(/url\(["']?(\.\.\/[^"')]+)["']?\)/g), m => new URL(m[1], stylesheet).href))
         for (const asset of assets) {
             if (!urls.has(cdn + asset)) throw new Error(`unexpected path for ${asset}`)

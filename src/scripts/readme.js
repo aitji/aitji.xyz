@@ -98,17 +98,64 @@ function preparePictures(doc, cdn) {
     }
 }
 
-function loadImage(image, url, alt, githubCopy) {
+const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+
+function motionPreview(image, signal) {
+    const target = image.closest("picture") || image
+    let frame
+    const update = () => {
+        if (!reduced.matches) {
+            frame?.remove()
+            frame = null
+            image.hidden = false
+            return
+        }
+        if (!image.naturalWidth || frame) return
+        frame = document.createElement("canvas")
+        const scale = Math.min(1, 1440 / Math.max(image.naturalWidth, image.naturalHeight))
+        frame.width = Math.round(image.naturalWidth * scale)
+        frame.height = Math.round(image.naturalHeight * scale)
+        frame.setAttribute("role", image.alt ? "img" : "presentation")
+        if (image.alt) frame.setAttribute("aria-label", image.alt)
+        const context = frame.getContext("2d")
+        if (context) context.drawImage(image, 0, 0, frame.width, frame.height)
+        else frame = document.createTextNode(image.alt)
+        image.hidden = true
+        target.after(frame)
+    }
+    image.addEventListener("load", update, { signal })
+    reduced.addEventListener("change", update, { signal })
+}
+
+function staticBanner(image, url) {
+    const still = new URL(url)
+    if (still.searchParams.get("type") === "waving") still.searchParams.set("type", "wave")
+    still.searchParams.set("animation", "none")
+    const source = document.createElement("source")
+    source.media = reduced.media
+    source.srcset = still.href
+    if (!image.closest("picture")) {
+        const picture = document.createElement("picture")
+        image.replaceWith(picture)
+        picture.append(image)
+    }
+    image.before(source)
+}
+
+function loadImage(image, url, alt, githubCopy, signal) {
+    const banner = url.origin === "https://capsule-render.vercel.app" && url.pathname === "/api"
     image.loading = "lazy"
     image.decoding = "async"
     image.referrerPolicy = "no-referrer"
     image.classList.add("skeleton-line")
+    if (/\.(gif|apng)$|\/github-snake(-dark)?\.svg$/i.test(url.pathname)) motionPreview(image, signal)
     if (url.origin === "https://img.shields.io") {
         image.classList.add("readme-badge")
         if (/^\/(amo|chrome-web-store)\/users\/[\w.-]+$/.test(url.pathname)) {
             image.closest("p")?.classList.add("readme-store-links")
         }
-    } else if (url.origin === "https://capsule-render.vercel.app") {
+    } else if (banner) {
+        staticBanner(image, url)
         const height = Number(url.searchParams.get("height"))
         if (height > 0 && height <= 1000) image.style.setProperty("--preview-ratio", "854 / " + height)
     } else if (url.origin === "https://count.getloli.com") {
@@ -118,13 +165,24 @@ function loadImage(image, url, alt, githubCopy) {
     }
     image.onload = () => image.classList.remove("skeleton-line")
     const fromGithub = async href => {
-        image.onerror = alt
+        image.onerror = null
         const src = await githubCopy(href)
-        if (src) image.src = src
-        else alt()
+        if (signal?.aborted) return
+        if (!src) return alt()
+        if (banner) {
+            const picture = image.closest("picture")
+            image.addEventListener("load", () => {
+                picture.classList.add("readme-banner")
+                picture.dataset.title = url.searchParams.get("text") || image.alt
+                picture.dataset.subtitle = url.searchParams.get("desc") || ""
+            }, { once: true })
+        }
+        image.onerror = alt
+        image.src = src
     }
     image.onerror = () => {
-        const href = image.currentSrc || url.href
+        const href = banner ? url.href : image.currentSrc || url.href
+        image.removeAttribute("src")
         image.closest("picture")?.querySelectorAll("source").forEach(source => source.remove())
         const file = href.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/aitji\/([\w.-]+)(?:@([^/]+))?\/(.+)$/)
         if (!file) return repositoryImage(url) ? alt() : fromGithub(href)
@@ -216,7 +274,7 @@ export function readme(text, repo, branch, signal) {
         try {
             const url = new URL(src, cdn)
             if (url.protocol === "https:" && !url.username && !url.password) {
-                loadImage(image, url, alt, githubCopy)
+                loadImage(image, url, alt, githubCopy, signal)
                 continue
             }
         } catch { }
